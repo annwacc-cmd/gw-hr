@@ -301,15 +301,15 @@
     flex: 1;
     min-height: 0;
 }
-/* 薪資申報檔：第三個子元素是隱藏列印區，所以取第二個 */
-#tab-tax-report:not(.hidden) > div:nth-child(2) {
+/* 薪資申報：第 1 個子元素是子分頁列、第 2 個是篩選列、第 3 個是表格區塊，第 4 個是隱藏列印區 */
+#tab-tax-report:not(.hidden) > div:nth-child(3) {
     flex: 1;
     min-height: 0;
     overflow: hidden;
     display: flex;
     flex-direction: column;
 }
-#tab-tax-report:not(.hidden) > div:nth-child(2) .overflow-auto {
+#tab-tax-report:not(.hidden) > div:nth-child(3) .overflow-auto {
     flex: 1;
     min-height: 0;
 }
@@ -455,16 +455,8 @@
                 <button onclick="switchTab('tax-report')" class="nav-btn w-full flex items-center gap-3 p-2.5 bg-white rounded-xl shadow-sm hover:shadow-md transition-all duration-200 border-2 border-transparent text-left group" id="btn-tax-report">
                     <div class="w-10 h-10 rounded-lg flex items-center justify-center text-xl flex-shrink-0 bg-indigo-50 group-hover:scale-105 transition-transform">📋</div>
                     <div>
-                        <div class="font-bold text-slate-800 text-sm">薪資申報檔</div>
-                        <div class="text-[10px] text-slate-400 mt-0.5">年度薪資所得申報核對</div>
-                    </div>
-                </button>
-
-                <button onclick="switchTab('tax-print')" class="nav-btn w-full flex items-center gap-3 p-2.5 bg-white rounded-xl shadow-sm hover:shadow-md transition-all duration-200 border-2 border-transparent text-left group" id="btn-tax-print">
-                    <div class="w-10 h-10 rounded-lg flex items-center justify-center text-xl flex-shrink-0 bg-violet-50 group-hover:scale-105 transition-transform">🗂️</div>
-                    <div>
-                        <div class="font-bold text-slate-800 text-sm">申報檔列印</div>
-                        <div class="text-[10px] text-slate-400 mt-0.5">產生與列印年度申報套表</div>
+                 <div class="font-bold text-slate-800 text-sm">薪資申報</div>
+          <div class="text-[10px] text-slate-400 mt-0.5">薪資申報檔、申報檔列印</div>
                     </div>
                 </button>
 
@@ -770,7 +762,21 @@
                 <label class="text-sm font-medium text-slate-600">選擇結算月份：</label>
                 <input type="month" id="payslip-month-selector" value="2026-03" onchange="syncPayslipStaffDropdown()" class="bg-slate-50 border border-slate-300 rounded-lg p-2 text-sm w-full sm:w-auto">
                 <label class="text-sm font-medium text-slate-600 sm:ml-2">選擇員工：</label>
-                <select id="payslip-selector" onchange="renderPayslip()" class="bg-slate-50 border border-slate-300 rounded-lg p-2 text-sm flex-1 min-w-[180px] w-full sm:w-auto"></select>
+               <div id="ps-emp-wrap" class="relative flex-1 min-w-[180px] w-full sm:w-auto">
+    <button type="button" onclick="psToggleEmpPanel()" class="bg-slate-50 border border-slate-300 rounded-lg p-2 text-sm outline-none w-full flex items-center justify-between gap-2 hover:bg-slate-100">
+        <span id="ps-emp-label" class="truncate">全部員工</span>
+        <span class="text-slate-400 text-xs">▼</span>
+    </button>
+    <div id="ps-emp-panel" class="hidden absolute left-0 z-30 mt-1 w-full min-w-[260px] sm:w-80 bg-white border border-slate-300 rounded-xl shadow-lg p-2">
+        <input id="ps-emp-search" type="text" oninput="psRenderEmpPanel()" placeholder="搜尋員編、姓名或部門…" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-2 py-1.5 text-sm outline-none mb-2">
+        <div class="flex items-center gap-2 mb-2">
+            <button type="button" onclick="psSelectAllEmps(true)" class="text-xs px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 font-medium">全選</button>
+            <button type="button" onclick="psSelectAllEmps(false)" class="text-xs px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 font-medium">全部取消</button>
+            <span id="ps-emp-count" class="text-[11px] text-slate-400 ml-auto"></span>
+        </div>
+        <div id="ps-emp-list" class="max-h-64 overflow-y-auto"></div>
+    </div>
+</div>
                 <div class="sm:ml-auto grid grid-cols-3 sm:flex gap-2">
                     <button onclick="sharePayslip()" class="bg-blue-600 text-white px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-medium hover:bg-blue-700 transition">📤 分享</button>
                     <button onclick="printPayslip()" class="bg-slate-700 text-white px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-medium hover:bg-slate-600 transition">🖨️ 列印</button>
@@ -1243,6 +1249,11 @@
         </div>
 
         <div id="tab-tax-report" class="tab-content hidden space-y-2">
+            <!-- 薪資申報：子分頁切換列 -->
+            <div class="no-print bg-white p-2 rounded-xl border border-slate-200 flex gap-2 w-full flex-shrink-0">
+                <button onclick="switchTab('tax-report')" class="flex-1 px-4 py-2 rounded-lg text-sm font-bold transition bg-slate-900 text-white">📋 薪資申報檔</button>
+                <button onclick="switchTab('tax-print')" class="flex-1 px-4 py-2 rounded-lg text-sm font-bold transition bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">🗂️ 申報檔列印</button>
+            </div>
            <div class="bg-white p-0 rounded-none border-none flex flex-wrap items-center justify-between gap-2 no-print">
                 <div class="flex flex-wrap items-center gap-3">
                     <span class="text-sm font-medium text-slate-600">選擇申報年度：</span>
@@ -1298,6 +1309,11 @@
 
         <!-- ===== 新增：申報檔列印頁面 ===== -->
         <div id="tab-tax-print" class="tab-content hidden space-y-2">
+            <!-- 薪資申報：子分頁切換列 -->
+            <div class="no-print bg-white p-2 rounded-xl border border-slate-200 flex gap-2 w-full flex-shrink-0">
+                <button onclick="switchTab('tax-report')" class="flex-1 px-4 py-2 rounded-lg text-sm font-bold transition bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">📋 薪資申報檔</button>
+                <button onclick="switchTab('tax-print')" class="flex-1 px-4 py-2 rounded-lg text-sm font-bold transition bg-slate-900 text-white">🗂️ 申報檔列印</button>
+            </div>
             <div class="bg-white py-2 px-4 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-2 no-print">
                 <div class="flex flex-wrap items-center gap-4">
                     <div class="flex items-center gap-2">
@@ -1309,11 +1325,23 @@
                             <option value="2027">2027 年</option>
                         </select>
                     </div>
-                    <div class="flex items-center gap-2">
+                                        <div class="flex items-center gap-2">
                         <span class="text-sm font-medium text-slate-600">員工篩選：</span>
-                        <select id="tp-filter-emp" onchange="renderTaxPrint()" class="bg-slate-50 border border-slate-300 rounded-lg p-2 text-sm outline-none w-56">
-                            <option value="">-- 全部員工 --</option>
-                        </select>
+                        <div id="tp-emp-wrap" class="relative">
+                            <button type="button" onclick="tpToggleEmpPanel()" class="bg-slate-50 border border-slate-300 rounded-lg p-2 text-sm outline-none w-56 flex items-center justify-between gap-2 hover:bg-slate-100">
+                                <span id="tp-emp-label" class="truncate">全部員工</span>
+                                <span class="text-slate-400 text-xs">▼</span>
+                            </button>
+                            <div id="tp-emp-panel" class="hidden absolute left-0 z-30 mt-1 w-72 bg-white border border-slate-300 rounded-xl shadow-lg p-2">
+                                <input id="tp-emp-search" type="text" oninput="tpRenderEmpPanel()" placeholder="搜尋員編、姓名或部門…" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-2 py-1.5 text-sm outline-none mb-2">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <button type="button" onclick="tpSelectAllEmps(true)" class="text-xs px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 font-medium">全選</button>
+                                    <button type="button" onclick="tpSelectAllEmps(false)" class="text-xs px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 font-medium">全部取消</button>
+                                    <span id="tp-emp-count" class="text-[11px] text-slate-400 ml-auto"></span>
+                                </div>
+                                <div id="tp-emp-list" class="max-h-64 overflow-y-auto"></div>
+                            </div>
+                        </div>
                     </div>
                     <p class="text-xs text-slate-400">💡 每月金額來自薪資申報檔核定申報金額；已在申報檔刪除/排除的項目不會顯示</p>
                 </div>
@@ -2495,7 +2523,7 @@ function toggleSidebar() {
         });
 
         // 2. 將當前使用的頁面按鈕設為「已選取」狀態 (純白底、深色邊框、發光環、立體陰影)
-        const btnEl = document.getElementById(`btn-${tabId}`);
+   const btnEl = document.getElementById(`btn-${tabId === 'tax-print' ? 'tax-report' : tabId}`);
         if (btnEl) {
             btnEl.classList.remove('bg-white/40', 'border-transparent', 'shadow-sm');
             btnEl.classList.add('bg-white', 'border-slate-400', 'shadow-md', 'ring-2', 'ring-slate-200');
@@ -2516,8 +2544,8 @@ function toggleSidebar() {
             'leave-overview':      '特休結算總覽',
             'calculation':         '當月薪資計算',
             'dashboard':           '薪資資料彙總',
-            'tax-report':          '薪資申報年度明細面板',
-            'tax-print':           '申報檔列印 (標準套表)',
+             'tax-report':          '薪資申報',
+            'tax-print':           '薪資申報',
             'payslip':             '薪資單發放',
 'certificate':         '在職證明開立',
 'insurance-ops':       '勞健保作業',
@@ -4740,22 +4768,93 @@ function openDeptAllocationModal() {
         </div>`;
     }
 
+    // ─────────────────────────────────────────────────────────
+    // 申報檔列印：員工多選篩選
+    //   tpSel 為 null → 全部員工（預設）；陣列 → 只處理勾選的員工；空陣列 → 尚未勾選任何人
+    //   搜尋框可輸入員編、姓名或部門；「全選／全部取消」只作用在目前列出的員工
+    // ─────────────────────────────────────────────────────────
+    var tpSel = null, tpSelTenant = '';
+
+    function tpGetEmpList() {                       // 預覽與列印共用：目前要處理的員工
+        return tpSel == null ? employees : employees.filter(e => tpSel.includes(e.id));
+    }
+
+    function tpShownEmps() {                        // 面板目前列出的員工（依搜尋框過濾）
+        const q = (document.getElementById('tp-emp-search')?.value || '').trim().toLowerCase();
+        return employees.filter(e => !q || `${e.id} ${e.name} ${e.dept || ''}`.toLowerCase().includes(q));
+    }
+
+    function tpUpdateEmpLabel() {
+        const lab = document.getElementById('tp-emp-label'), cnt = document.getElementById('tp-emp-count');
+        if (!lab) return;
+        const n = tpSel == null ? employees.length : tpSel.length;
+        if (tpSel == null) lab.textContent = '全部員工';
+        else if (n === 0) lab.textContent = '未選擇（請勾選員工）';
+        else if (n === 1) { const e = employees.find(x => x.id === tpSel[0]); lab.textContent = e ? `${e.id} - ${e.name}` : '已選 1 位員工'; }
+        else lab.textContent = `已選 ${n} 位員工`;
+        if (cnt) cnt.textContent = `已選 ${n} / 共 ${employees.length} 位`;
+    }
+
+    function tpRenderEmpPanel() {                   // 重建面板的員工清單（renderAll、搜尋框都會呼叫）
+        const list = document.getElementById('tp-emp-list');
+        if (!list) return;
+        const tenant = (typeof activeTaxId !== 'undefined') ? activeTaxId : '';
+        if (tenant !== tpSelTenant) { tpSel = null; tpSelTenant = tenant; }          // 切換統編時重設為全部員工
+        if (tpSel != null) {                                                            // 移除已不存在的員工
+            const ids = new Set(employees.map(e => e.id));
+            tpSel = tpSel.filter(id => ids.has(id));
+            if (tpSel.length === employees.length) tpSel = null;
+        }
+        const shown = tpShownEmps();
+        list.innerHTML = shown.length ? shown.map(e =>
+            `<label class="flex items-center gap-2 px-2 py-1 rounded hover:bg-slate-50 cursor-pointer text-sm">`
+            + `<input type="checkbox" value="${e.id}" ${(tpSel == null || tpSel.includes(e.id)) ? 'checked' : ''} onchange="tpToggleEmp(this.value, this.checked)">`
+            + `<span class="truncate">${e.id} <span class="text-slate-400">[${e.dept || '未分類'}]</span> ${e.name}</span></label>`
+        ).join('') : '<div class="text-xs text-slate-400 text-center py-3">找不到符合的員工</div>';
+        tpUpdateEmpLabel();
+    }
+
+    function tpApplySel(set) {                      // 由集合更新選取狀態（全部都選＝null）並重新顯示預覽
+        tpSel = (employees.every(e => set.has(e.id))) ? null : [...set];
+        tpRenderEmpPanel();
+        renderTaxPrint();
+    }
+
+    function tpToggleEmp(id, on) {
+        const set = new Set(tpSel == null ? employees.map(e => e.id) : tpSel);
+        if (on) set.add(id); else set.delete(id);
+        tpApplySel(set);
+    }
+
+    function tpSelectAllEmps(on) {
+        const set = new Set(tpSel == null ? employees.map(e => e.id) : tpSel);
+        tpShownEmps().forEach(e => { if (on) set.add(e.id); else set.delete(e.id); });
+        tpApplySel(set);
+    }
+
+    function tpToggleEmpPanel() {
+        const p = document.getElementById('tp-emp-panel');
+        if (p) p.classList.toggle('hidden');
+    }
+    document.addEventListener('click', ev => {      // 點選面板外面就收合
+        const p = document.getElementById('tp-emp-panel');
+        if (p && !p.classList.contains('hidden') && !ev.target.closest('#tp-emp-wrap')) p.classList.add('hidden');
+    });
+
     function renderTaxPrint() {
         const year  = document.getElementById('tp-filter-year').value;
-        const empId = document.getElementById('tp-filter-emp').value;
-        const empList = empId ? employees.filter(e => e.id === empId) : employees;
+        const empList = tpGetEmpList();
         const zone  = document.getElementById('tp-preview-zone');
         if (!zone) return;
         zone.innerHTML = empList.length > 0
             ? empList.map(e => buildTaxPrintSheet(e.id, year, false)).join('')
-            : '<div style="text-align:center;color:#94a3b8;padding:40px 0;">無員工資料</div>';
+                       : '<div style="text-align:center;color:#94a3b8;padding:40px 0;">' + (tpSel != null && tpSel.length === 0 ? '請至少勾選一位員工' : '無員工資料') + '</div>';
     }
 
     function printTaxSheets() {
         const year  = document.getElementById('tp-filter-year').value;
-        const empId = document.getElementById('tp-filter-emp').value;
-        const empList = empId ? employees.filter(e => e.id === empId) : employees;
-        if (empList.length === 0) return alert('無員工資料可列印');
+               const empList = tpGetEmpList();
+        if (empList.length === 0) return alert(tpSel != null && tpSel.length === 0 ? '請至少勾選一位員工再列印' : '無員工資料可列印');
 
         // 在主視窗計算好完整 HTML（可存取所有資料變數）
         const sheetsHtml = empList.map(e => buildTaxPrintSheet(e.id, year, true)).join('');
@@ -4826,22 +4925,98 @@ function exportDashboardToExcel() {
     XLSX.writeFile(workbook, "薪資彙總表.xlsx");
 }
 
-function syncPayslipStaffDropdown() {
-    const mFilter = document.getElementById('payslip-month-selector').value;
-    const slipSelector = document.getElementById('payslip-selector');
-    const availableStaff = archivedRecords.filter(r => r.month === mFilter);
-    if (availableStaff.length === 0) {
-        slipSelector.innerHTML = `<option value="">-- 本月查無結算資料 --</option>`;
-    } else {
-        slipSelector.innerHTML = `<option value="__ALL__">📋 全部員工（${availableStaff.length} 人）</option>`
-            + availableStaff.map(s => `<option value="${s.empId}">${s.empId} [${s.dept || '未分類'}] - ${s.name}</option>`).join('');
-    }
+// ─────────────────────────────────────────────────────────
+// 薪資單發放：員工多選
+//   psSel 為 null → 全部員工（預設）；陣列 → 只處理勾選的員工；空陣列 → 尚未勾選任何人
+//   可選的員工 = 所選月份已結算（archivedRecords）的員工
+//   搜尋框可輸入員編、姓名或部門；「全選／全部取消」只作用在目前列出的員工
+// ─────────────────────────────────────────────────────────
+var psSel = null;
+
+function psMonthRecords() {                     // 所選月份已結算的所有紀錄
+    const m = document.getElementById('payslip-month-selector').value;
+    return archivedRecords.filter(r => r.month === m);
+}
+
+function psSelectedRecords() {                  // 預覽／列印／PDF／分享共用：目前勾選的員工紀錄
+    const all = psMonthRecords();
+    return psSel == null ? all : all.filter(r => psSel.includes(r.empId));
+}
+
+function psShownRecords() {                     // 面板目前列出的員工（依搜尋框過濾）
+    const q = (document.getElementById('ps-emp-search')?.value || '').trim().toLowerCase();
+    return psMonthRecords().filter(r => !q || `${r.empId} ${r.name} ${r.dept || ''}`.toLowerCase().includes(q));
+}
+
+function psUpdateEmpLabel() {                   // 更新按鈕文字與「已選 N / 共 M 位」
+    const lab = document.getElementById('ps-emp-label'), cnt = document.getElementById('ps-emp-count');
+    if (!lab) return;
+    const all = psMonthRecords();
+    const n = psSel == null ? all.length : psSel.length;
+    if (all.length === 0) lab.textContent = '-- 本月查無結算資料 --';
+    else if (psSel == null) lab.textContent = `📋 全部員工（${all.length} 人）`;
+    else if (n === 0) lab.textContent = '未選擇（請勾選員工）';
+    else if (n === 1) { const r = all.find(x => x.empId === psSel[0]); lab.textContent = r ? `${r.empId} - ${r.name}` : '已選 1 位員工'; }
+    else lab.textContent = `已選 ${n} 位員工`;
+    if (cnt) cnt.textContent = `已選 ${n} / 共 ${all.length} 位`;
+}
+
+function psRenderEmpPanel() {                   // 重建面板的員工清單
+    const list = document.getElementById('ps-emp-list');
+    if (!list) return;
+    const top = list.scrollTop;                 // 記住捲動位置，勾選後清單不會跳回最上面
+    const shown = psShownRecords();
+    list.innerHTML = shown.length ? shown.map(r =>
+        `<label class="flex items-center gap-2 px-2 py-1 rounded hover:bg-slate-50 cursor-pointer text-sm">`
+        + `<input type="checkbox" value="${r.empId}" ${(psSel == null || psSel.includes(r.empId)) ? 'checked' : ''} onchange="psToggleEmp(this.value, this.checked)">`
+        + `<span class="truncate">${r.empId} <span class="text-slate-400">[${r.dept || '未分類'}]</span> ${r.name}</span></label>`
+    ).join('') : '<div class="text-xs text-slate-400 text-center py-3">' + (psMonthRecords().length ? '找不到符合的員工' : '本月查無結算資料') + '</div>';
+    list.scrollTop = top;
+    psUpdateEmpLabel();
+}
+
+function psApplySel(set) {                      // 由集合更新選取狀態（全部都選＝null）並重新顯示預覽
+    const all = psMonthRecords();
+    psSel = all.every(r => set.has(r.empId)) ? null : [...set];
+    psRenderEmpPanel();
     renderPayslip();
 }
 
+function psToggleEmp(id, on) {
+    const set = new Set(psSel == null ? psMonthRecords().map(r => r.empId) : psSel);
+    if (on) set.add(id); else set.delete(id);
+    psApplySel(set);
+}
+
+function psSelectAllEmps(on) {
+    const set = new Set(psSel == null ? psMonthRecords().map(r => r.empId) : psSel);
+    psShownRecords().forEach(r => { if (on) set.add(r.empId); else set.delete(r.empId); });
+    psApplySel(set);
+}
+
+function psToggleEmpPanel() {
+    const p = document.getElementById('ps-emp-panel');
+    if (p) p.classList.toggle('hidden');
+}
+document.addEventListener('click', ev => {      // 點選面板外面就收合
+    const p = document.getElementById('ps-emp-panel');
+    if (p && !p.classList.contains('hidden') && !ev.target.closest('#ps-emp-wrap')) p.classList.add('hidden');
+});
+
+function syncPayslipStaffDropdown() {           // 換月份／歸檔後／renderAll 都會呼叫
+    const all = psMonthRecords();
+    if (psSel != null) {                        // 保留仍存在於本月的勾選；沒人留下或全部都選 → 回到「全部員工」
+        const ids = new Set(all.map(r => r.empId));
+        const kept = psSel.filter(id => ids.has(id));
+        psSel = (kept.length === 0 || kept.length === all.length) ? null : kept;
+    }
+    psRenderEmpPanel();
+    renderPayslip();
+}
 function printPayslip() {
     const wrapper = document.getElementById('payslip-wrapper');
     if (!wrapper) return;
+    if (!psSelectedRecords().length) { alert('查無可列印的薪資單資料，請至少勾選一位員工。'); return; }
     const css = [
         '* { box-sizing: border-box; margin: 0; padding: 0; }',
         "body { font-family: 'Microsoft JhengHei','PingFang TC',sans-serif; background:#f1f5f9; color:#0f172a; padding:24px; }",
@@ -5059,36 +5234,25 @@ if (!printWin) {
 }
 
 function renderPayslip() {
-    const month = document.getElementById('payslip-month-selector').value;
-    const empId = document.getElementById('payslip-selector').value;
     const wrapper = document.getElementById('payslip-wrapper');
     if (!wrapper) return;
 
-    // 取得該月份已結算的所有記錄
-    const records = archivedRecords.filter(r => r.month === month);
-
-    if (!records.length) {
+    // 本月沒有任何結算資料
+    if (!psMonthRecords().length) {
         wrapper.innerHTML = `<div class="max-w-xl mx-auto bg-white p-8 rounded-2xl border border-slate-300 text-center text-slate-400">本月查無結算資料</div>`;
         return;
     }
 
-    if (empId === '__ALL__') {
-        // 選擇全部員工：將該月所有員工的薪資單全部組合渲染出來，並加上 print-area 容器
-        wrapper.innerHTML = `<div id="print-area">` + records.map(r => buildSlipHtml(r)).join('') + `</div>`;
+    // 目前勾選的員工（一位或多位）
+    const records = psSelectedRecords();
+    if (!records.length) {
+        wrapper.innerHTML = `<div class="max-w-xl mx-auto bg-white p-8 rounded-2xl border border-slate-300 text-center text-slate-400">請至少勾選一位員工</div>`;
         return;
     }
 
-    // 選擇特定員工：恢復原本的單張預覽結構
-    const record = records.find(r => r.empId === empId);
-    if (!record) {
-        wrapper.innerHTML = `<div class="max-w-xl mx-auto bg-white p-8 rounded-2xl border border-slate-300 text-center text-slate-400">該員工本月未結算</div>`;
-        return;
-    }
-
-    // 重建原本的單張預覽 HTML 結構給特定的員工
-    wrapper.innerHTML = `<div id="print-area">` + buildSlipHtml(record) + `</div>`;
-}
-    
+    // 依序組合渲染，並加上 print-area 容器
+    wrapper.innerHTML = `<div id="print-area">` + records.map(r => buildSlipHtml(r)).join('') + `</div>`;
+}    
    
 
 // _fillPrintArea: 單一 record 填入 print-area（全部模式第一筆使用）
@@ -5141,12 +5305,9 @@ const ded = record.leaveDeduct+record.laborDeduct+record.healthDeduct+(record.la
 // =========================================================================
 function exportPayslipPDF() {
     const month = document.getElementById('payslip-month-selector').value;
-    const empId = document.getElementById('payslip-selector').value;
-    const records = empId === '__ALL__'
-        ? archivedRecords.filter(r => r.month === month)
-        : archivedRecords.filter(r => r.month === month && r.empId === empId);
+     const records = psSelectedRecords();
 
-    if (!records.length) { alert('查無可匯出的薪資單資料。'); return; }
+    if (!records.length) { alert('查無可匯出的薪資單資料，請至少勾選一位員工。'); return; }
 
     const css = document.querySelector('style') ? document.querySelector('style').innerHTML : '';
     const slipsHtml = records.map(r => buildSlipHtml(r)).join('');
@@ -5202,20 +5363,12 @@ async function sharePayslip() {
         return;
     }
 
-    const month = document.getElementById('payslip-month-selector').value;
-    const empId = document.getElementById('payslip-selector').value;
-
-    if (empId === '__ALL__') {
-        alert('⚠️ 分享功能僅支援單一員工，請先在下拉選單選擇特定員工。');
+    const selected = psSelectedRecords();
+    if (selected.length !== 1) {
+        alert('⚠️ 分享功能僅支援單一員工，請在「選擇員工」只勾選一位員工後再分享。');
         return;
     }
-
-    const record = archivedRecords.find(r => r.month === month && r.empId === empId);
-    if (!record) {
-        alert('⚠️ 查無此員工本月結算資料。');
-        return;
-    }
-
+    const record = selected[0];
     const shareBtn = document.querySelector('button[onclick="sharePayslip()"]');
     const originalBtnText = shareBtn ? shareBtn.innerText : '';
     if (shareBtn) {
@@ -5683,9 +5836,7 @@ renderLeaveOverview(); renderCalculation();
     renderTaxReport();
 
     // 同步申報檔列印頁的員工下拉選單
-    const tpEmpSelect = document.getElementById('tp-filter-emp'); const savedTpEmpVal = tpEmpSelect.value;
-    tpEmpSelect.innerHTML = `<option value="">-- 全部員工 --</option>` + employees.map(e => `<option value="${e.id}">${e.id} - ${e.name}</option>`).join('');
-    tpEmpSelect.value = savedTpEmpVal;
+        tpRenderEmpPanel();
     renderTaxPrint();
     
     const dashEmpSelect = document.getElementById('dash-filter-emp'); const savedDashVal = dashEmpSelect.value;

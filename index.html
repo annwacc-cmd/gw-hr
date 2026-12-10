@@ -417,25 +417,10 @@
                     <div class="w-10 h-10 rounded-lg flex items-center justify-center text-xl flex-shrink-0 bg-blue-50 group-hover:scale-105 transition-transform">🧮</div>
                     <div>
                         <div class="font-bold text-slate-800 text-sm">當月薪資計算</div>
-                        <div class="text-[10px] text-slate-400 mt-0.5">結算當月薪資並產生明細</div>
+                        <div class="text-[10px] text-slate-400 mt-0.5">結算當月薪資、發放薪資單</div>
                     </div>
                 </button>
 
-<button onclick="switchTab('payslip')" class="nav-btn w-full flex items-center gap-3 p-2.5 bg-white rounded-xl shadow-sm hover:shadow-md transition-all duration-200 border-2 border-transparent text-left group" id="btn-payslip">
-                    <div class="w-10 h-10 rounded-lg flex items-center justify-center text-xl flex-shrink-0 bg-cyan-50 group-hover:scale-105 transition-transform">📄</div>
-                    <div>
-                        <div class="font-bold text-slate-800 text-sm">薪資單發放</div>
-                        <div class="text-[10px] text-slate-400 mt-0.5">預覽與列印員工薪資單</div>
-                    </div>
-
-</button>
-<button onclick="switchTab('certificate')" class="nav-btn w-full flex items-center gap-3 p-2.5 bg-white rounded-xl shadow-sm hover:shadow-md transition-all duration-200 border-2 border-transparent text-left group" id="btn-certificate">
-    <div class="w-10 h-10 rounded-lg flex items-center justify-center text-xl flex-shrink-0 bg-lime-50 group-hover:scale-105 transition-transform">📜</div>
-    <div>
-        <div class="font-bold text-slate-800 text-sm">在職證明開立</div>
-        <div class="text-[10px] text-slate-400 mt-0.5">列印員工在職／服務證明書</div>
-    </div>
-</button>
                 <button onclick="switchTab('insurance-ops')" class="nav-btn w-full flex items-center gap-3 p-2.5 bg-white rounded-xl shadow-sm hover:shadow-md transition-all duration-200 border-2 border-transparent text-left group" id="btn-insurance-ops">
                     <div class="w-10 h-10 rounded-lg flex items-center justify-center text-xl flex-shrink-0 bg-teal-50 group-hover:scale-105 transition-transform">🏥</div>
                     <div>
@@ -459,7 +444,13 @@
           <div class="text-[10px] text-slate-400 mt-0.5">薪資申報檔、申報檔列印</div>
                     </div>
                 </button>
-
+<button onclick="switchTab('certificate')" class="nav-btn w-full flex items-center gap-3 p-2.5 bg-white rounded-xl shadow-sm hover:shadow-md transition-all duration-200 border-2 border-transparent text-left group" id="btn-certificate">
+    <div class="w-10 h-10 rounded-lg flex items-center justify-center text-xl flex-shrink-0 bg-lime-50 group-hover:scale-105 transition-transform">📜</div>
+    <div>
+        <div class="font-bold text-slate-800 text-sm">在職/離職證明開立</div>
+        <div class="text-[10px] text-slate-400 mt-0.5">列印員工在職／離職證明書</div>
+    </div>
+</button>
                 <button onclick="switchTab('company-settings')" class="nav-btn w-full flex items-center gap-3 p-2.5 bg-white rounded-xl shadow-sm hover:shadow-md transition-all duration-200 border-2 border-transparent text-left group border-slate-300 ring-2 ring-slate-100" id="btn-company-settings">
                     <div class="w-10 h-10 rounded-lg flex items-center justify-center text-xl flex-shrink-0 bg-slate-100 group-hover:scale-105 transition-transform">⚙️</div>
                     <div>
@@ -693,6 +684,10 @@
 </div>
 
        <div id="tab-calculation" class="tab-content hidden space-y-0">
+<div class="no-print bg-white p-2 rounded-xl border border-slate-200 flex gap-2 w-full flex-shrink-0 mb-2">
+    <button onclick="switchTab('calculation')" class="flex-1 px-4 py-2 rounded-lg text-sm font-bold transition bg-slate-900 text-white">🧮 當月薪資計算</button>
+    <button onclick="switchTab('payslip')" class="flex-1 px-4 py-2 rounded-lg text-sm font-bold transition bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">📄 薪資單發放</button>
+</div>
             <div class="bg-white py-2 px-4 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-3">
                     <span class="text-sm font-medium text-slate-600">計薪月份：</span>
@@ -758,6 +753,10 @@
         </div>
 
   <div id="tab-payslip" class="tab-content hidden space-y-6">
+<div class="no-print bg-white p-2 rounded-xl border border-slate-200 flex gap-2 w-full flex-shrink-0">
+    <button onclick="switchTab('calculation')" class="flex-1 px-4 py-2 rounded-lg text-sm font-bold transition bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">🧮 當月薪資計算</button>
+    <button onclick="switchTab('payslip')" class="flex-1 px-4 py-2 rounded-lg text-sm font-bold transition bg-slate-900 text-white">📄 薪資單發放</button>
+</div>
           <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 bg-white p-4 rounded-xl border border-slate-200 no-print">
                 <label class="text-sm font-medium text-slate-600">選擇結算月份：</label>
                 <input type="month" id="payslip-month-selector" value="2026-03" onchange="syncPayslipStaffDropdown()" class="bg-slate-50 border border-slate-300 rounded-lg p-2 text-sm w-full sm:w-auto">
@@ -845,6 +844,16 @@
         </div>
 <!-- ===== 在職證明開立 ===== -->
         <div id="tab-certificate" class="tab-content hidden space-y-6">
+            <!-- 子分頁切換：在職證明／離職證明 -->
+            <div class="bg-white p-2 rounded-xl border border-slate-200 flex w-full gap-2 flex-shrink-0 no-print">
+                <button id="cert-tab-btn-employ" onclick="switchCertTab('employ')"
+                    class="cert-sub-btn flex-1 px-4 py-2 rounded-lg text-sm font-bold transition bg-slate-900 text-white">📜 在職證明</button>
+                <button id="cert-tab-btn-resign" onclick="switchCertTab('resign')"
+                    class="cert-sub-btn flex-1 px-4 py-2 rounded-lg text-sm font-bold transition bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">📄 離職證明</button>
+            </div>
+
+            <!-- ① 在職證明（原本內容） -->
+            <div id="cert-tab-employ" class="cert-tab-panel space-y-6">
             <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-end gap-3 bg-white p-4 rounded-xl border border-slate-200 no-print">
                 <div>
                     <label class="block text-xs font-medium text-slate-600 mb-1">選擇員工</label>
@@ -879,6 +888,83 @@
             </div>
 
             <div id="cert-wrapper"></div>
+            </div><!-- /cert-tab-employ -->
+
+            <!-- ② 離職證明（勞動部離職證明書套表） -->
+            <div id="cert-tab-resign" class="cert-tab-panel hidden space-y-6">
+                <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-end gap-3 bg-white p-4 rounded-xl border border-slate-200 no-print">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-600 mb-1">選擇員工</label>
+                        <select id="sep-emp-selector" onchange="onSepEmpChange()" class="bg-slate-50 border border-slate-300 rounded-lg p-2 text-sm w-full sm:w-64"></select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-600 mb-1">填表日期</label>
+                        <input type="date" id="sep-fill-date" onchange="renderSeparationPreview()" class="bg-slate-50 border border-slate-300 rounded-lg p-2 text-sm w-full sm:w-40">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-600 mb-1">離職原因（僅能選一項）</label>
+                        <select id="sep-reason" onchange="renderSeparationPreview()" class="bg-slate-50 border border-slate-300 rounded-lg p-2 text-sm w-full sm:w-72">
+                            <option value="">── 請選擇 ──</option>
+                            <optgroup label="一、非自願離職">
+                                <option value="closure">關廠</option>
+                                <option value="relocate">遷廠</option>
+                                <option value="suspend">休業</option>
+                                <option value="dissolve">解散</option>
+                                <option value="bankrupt">受破產宣告</option>
+                                <option value="a11-1">勞基法第11條第1款（歇業或轉讓）</option>
+                                <option value="a11-2">勞基法第11條第2款（虧損或業務緊縮）</option>
+                                <option value="a11-3">勞基法第11條第3款（不可抗力暫停工作一個月以上）</option>
+                                <option value="a11-4">勞基法第11條第4款（業務性質變更，無適當工作可安置）</option>
+                                <option value="a11-5">勞基法第11條第5款（對所擔任工作確不能勝任）</option>
+                                <option value="a14-1">勞基法第14條第1項第1款（雇主訂約時虛偽意思表示）</option>
+                                <option value="a14-2">勞基法第14條第1項第2款（雇主等實施暴行或重大侮辱）</option>
+                                <option value="a14-3">勞基法第14條第1項第3款（工作有害健康，通知改善無效）</option>
+                                <option value="a14-4">勞基法第14條第1項第4款（雇主等患法定傳染病）</option>
+                                <option value="a14-5">勞基法第14條第1項第5款（雇主未依約給付工作報酬）</option>
+                                <option value="a14-6">勞基法第14條第1項第6款（雇主違反勞動契約或勞工法令）</option>
+                                <option value="a13">勞基法第13條但書（天災事變等致事業不能繼續）</option>
+                                <option value="a20">勞基法第20條（事業單位改組或轉讓）</option>
+                                <option value="contract">定期契約工作期滿</option>
+                            </optgroup>
+                            <optgroup label="二、自願離職">
+                                <option value="voluntary">自願離職</option>
+                            </optgroup>
+                            <optgroup label="三、其他">
+                                <option value="other">其他（須文字說明）</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                    <div id="sep-other-box" class="hidden">
+                        <label class="block text-xs font-medium text-slate-600 mb-1">其他原因說明（建議 15 字內）</label>
+                        <input type="text" id="sep-other-text" placeholder="例：雙方合意終止契約" oninput="renderSeparationPreview()" class="bg-slate-50 border border-slate-300 rounded-lg p-2 text-sm w-full sm:w-52">
+                    </div>
+                    <div id="sep-contract-box" class="hidden">
+                        <label class="block text-xs font-medium text-slate-600 mb-1">定期契約期間</label>
+                        <div class="flex items-center gap-1">
+                            <input type="date" id="sep-contract-start" onchange="renderSeparationPreview()" class="bg-slate-50 border border-slate-300 rounded-lg p-2 text-sm w-full sm:w-36">
+                            <span class="text-xs text-slate-500">至</span>
+                            <input type="date" id="sep-contract-end" onchange="renderSeparationPreview()" class="bg-slate-50 border border-slate-300 rounded-lg p-2 text-sm w-full sm:w-36">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-600 mb-1">離職當月工資（可修改）</label>
+                        <input type="number" id="sep-wage" min="0" placeholder="自動帶入" oninput="renderSeparationPreview()" class="bg-slate-50 border border-slate-300 rounded-lg p-2 text-sm w-full sm:w-32">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-600 mb-1">實際工作地</label>
+                        <input type="text" id="sep-workplace" placeholder="例：臺北市" oninput="renderSeparationPreview()" class="bg-slate-50 border border-slate-300 rounded-lg p-2 text-sm w-full sm:w-28">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-600 mb-1">員工電話（選填）</label>
+                        <input type="text" id="sep-phone" placeholder="例：0912-345-678" oninput="renderSeparationPreview()" class="bg-slate-50 border border-slate-300 rounded-lg p-2 text-sm w-full sm:w-36">
+                    </div>
+                    <div class="sm:ml-auto">
+                        <button onclick="printSeparation()" class="bg-slate-700 text-white px-4 py-2 rounded-lg text-xs sm:text-sm font-medium hover:bg-slate-600 transition w-full sm:w-auto">🖨️ 列印 / 存 PDF</button>
+                    </div>
+                </div>
+
+                <div id="sep-wrapper"></div>
+            </div><!-- /cert-tab-resign -->
         </div>
 <!-- ===== 勞健保作業 ===== -->
         <div id="tab-insurance-ops" class="tab-content hidden space-y-4">
@@ -1422,7 +1508,25 @@
         <input type="text" id="cs-company-boss" placeholder="請輸入公司負責人姓名" class="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-slate-400">
     </div>
 </div>
-                    
+         <!-- 離職證明書用：投保單位資料 -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+    <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1.5">勞保保險證字號（選填，離職證明書用）</label>
+        <input type="text" id="cs-company-insno" placeholder="請輸入投保單位保險證字號" class="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-slate-400">
+    </div>
+    <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1.5">投保單位電話（選填）</label>
+        <input type="text" id="cs-company-phone" placeholder="例：(02)2345-6789" class="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-slate-400">
+    </div>
+    <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1.5">投保單位聯絡人（選填）</label>
+        <input type="text" id="cs-company-contact" placeholder="例：人資 王小姐" class="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-slate-400">
+    </div>
+    <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1.5">聯絡人電話（選填）</label>
+        <input type="text" id="cs-company-contact-phone" placeholder="例：(02)2345-6789#12" class="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-slate-400">
+    </div>
+</div>           
                     <div class="pt-5 border-t border-slate-100 mt-5">
                         <button onclick="saveCompanySettings()" class="bg-slate-900 text-white px-6 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-800 transition">💾 儲存公司資料</button>
                         <span id="cs-save-msg" class="ml-3 text-xs text-emerald-600 font-medium hidden">✔ 已儲存！</span>
@@ -1636,6 +1740,9 @@ const taxIdInput = document.getElementById('cs-company-taxid');
 if (taxIdInput) taxIdInput.value = companyInfo.taxId || '';
 const bossInput = document.getElementById('cs-company-boss');
 if (bossInput) bossInput.value = companyInfo.bossName || '';
+// 離職證明書用：投保單位資料
+[['cs-company-insno','insuranceNo'],['cs-company-phone','phone'],['cs-company-contact','contactName'],['cs-company-contact-phone','contactPhone']]
+    .forEach(([id, key]) => { const el = document.getElementById(id); if (el) el.value = companyInfo[key] || ''; });
         const logoPreview = document.getElementById('cs-logo-preview');
         if (logoPreview) {
             if (companyInfo.logo) { logoPreview.innerHTML = `<img src="${companyInfo.logo}" style="width:100%;height:100%;object-fit:contain;">`; }
@@ -1689,7 +1796,9 @@ if (bossInput) bossInput.value = companyInfo.bossName || '';
 companyInfo.address = document.getElementById('cs-company-address').value.trim();
 companyInfo.taxId = document.getElementById('cs-company-taxid').value.trim();
 companyInfo.bossName = document.getElementById('cs-company-boss').value.trim();
- 
+// 離職證明書用：投保單位資料
+[['cs-company-insno','insuranceNo'],['cs-company-phone','phone'],['cs-company-contact','contactName'],['cs-company-contact-phone','contactPhone']]
+    .forEach(([id, key]) => { const el = document.getElementById(id); if (el) companyInfo[key] = el.value.trim(); }); 
 
         dbSet('db_company_info', companyInfo);
         updateCompanyDisplays();
@@ -2523,7 +2632,7 @@ function toggleSidebar() {
         });
 
         // 2. 將當前使用的頁面按鈕設為「已選取」狀態 (純白底、深色邊框、發光環、立體陰影)
-   const btnEl = document.getElementById(`btn-${tabId === 'tax-print' ? 'tax-report' : tabId}`);
+   const btnEl = document.getElementById(`btn-${tabId === 'tax-print' ? 'tax-report' : (tabId === 'payslip' ? 'calculation' : tabId)}`);
         if (btnEl) {
             btnEl.classList.remove('bg-white/40', 'border-transparent', 'shadow-sm');
             btnEl.classList.add('bg-white', 'border-slate-400', 'shadow-md', 'ring-2', 'ring-slate-200');
@@ -2546,9 +2655,9 @@ function toggleSidebar() {
             'dashboard':           '薪資資料彙總',
              'tax-report':          '薪資申報',
             'tax-print':           '薪資申報',
-            'payslip':             '薪資單發放',
-'certificate':         '在職證明開立',
-'insurance-ops':       '勞健保作業',
+            'payslip':             '當月薪資計算',
+          'certificate':         '在職/離職證明開立',
+          'insurance-ops':       '勞健保作業',
             'company-settings':    '公司及人事資料設定'
         };
         document.getElementById('page-title').innerText = titles[tabId] || 'HR 管理系統';
@@ -5636,6 +5745,333 @@ function printCertificate() {
     printWin.focus();
 }
 
+// =========================================================================
+// 📄 離職證明書（套用勞動部「離職證明書」表格）
+// =========================================================================
+var _sepAutoEmpId = null;   // 已自動帶入預設值的員工（避免畫面重繪時蓋掉手動修改的欄位）
+
+// ── 在職證明／離職證明 子分頁切換 ──
+function switchCertTab(tabId) {
+    document.querySelectorAll('.cert-tab-panel').forEach(el => el.classList.add('hidden'));
+    const panel = document.getElementById('cert-tab-' + tabId);
+    if (panel) panel.classList.remove('hidden');
+    document.querySelectorAll('.cert-sub-btn').forEach(btn => {
+        btn.className = 'cert-sub-btn flex-1 px-4 py-2 rounded-lg text-sm font-bold transition bg-white text-slate-600 border border-slate-200 hover:bg-slate-50';
+    });
+    const activeBtn = document.getElementById('cert-tab-btn-' + tabId);
+    if (activeBtn) activeBtn.className = 'cert-sub-btn flex-1 px-4 py-2 rounded-lg text-sm font-bold transition bg-slate-900 text-white';
+    if (tabId === 'resign') syncSepStaffDropdown(); else renderCertificatePreview();
+}
+
+// ── 小工具 ──
+function sepEsc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function sepToday() {
+    const t = new Date();
+    return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0');
+}
+function sepIso(d) { return formatDateForInput(formatSafeDate(d)); }          // → YYYY-MM-DD
+function sepRoc(d) {                                                          // → 民國 { y, m, d }
+    const m = formatSafeDate(d).match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+    return m ? { y: String(m[1] - 1911), m: String(Number(m[2])), d: String(Number(m[3])) } : { y: '', m: '', d: '' };
+}
+function sepCityFromAddress(addr) {                                           // 台北市信義區… → 台北市
+    const m = String(addr || '').replace(/^[\s\d]+/, '').match(/^(.{2}[縣市])/);
+    return m ? m[1] : '';
+}
+function sepFitPt(text, widthMm, basePt, minPt) {                             // 文字太長時自動縮小字級
+    const units = [...String(text || '')].reduce((n, ch) => n + (/[\x00-\xff]/.test(ch) ? 0.55 : 1), 0);
+    if (!units) return basePt;
+    return Math.max(minPt, Math.min(basePt, Math.floor(widthMm / (units * 0.3528) * 10) / 10));
+}
+
+// ── 離職當月工資預設值：月薪制＝離職月份的月薪合計；時薪制＝離職當月（無則最近一次）已結算的應發工資 ──
+function sepDefaultWage(emp) {
+    const ym = (sepIso(emp.resignDate) || sepToday()).substring(0, 7);
+    const sal = getEffectiveSalary(emp.id, ym) || {};
+    if (sal.type !== '時薪制') {
+        const t = (sal.base || 0) + (sal.jobAllowance || 0) + (sal.allowance || 0) + (sal.meal || 0) + (sal.otherAllow1 || 0) + (sal.otherAllow2 || 0);
+        return t > 0 ? t : '';
+    }
+    const rec = archivedRecords
+        .filter(r => r.empId === emp.id && String(r.month) <= ym)
+        .sort((a, b) => String(b.month).localeCompare(String(a.month)))[0];
+    if (!rec) return '';
+    const g = (rec.rawBase || 0) + (rec.rawJobAllowance || 0) + (rec.rawAllowance || 0) + (rec.rawMeal || 0)
+            + (rec.rawOtherAllow1 || 0) + (rec.rawOtherAllow2 || 0) + (rec.otPay || 0) + (rec.ot2Pay || 0);
+    return g > 0 ? Math.round(g) : '';
+}
+
+// ── 員工下拉選單（離職員工排前面，最近離職者優先）──
+function syncSepStaffDropdown() {
+    const sel = document.getElementById('sep-emp-selector');
+    if (!sel) return;
+    const curVal = sel.value;
+    const sorted = [...employees].sort((a, b) => {
+        const ra = a.status !== '在職', rb = b.status !== '在職';
+        if (ra !== rb) return ra ? -1 : 1;
+        if (ra) { const c = sepIso(b.resignDate).localeCompare(sepIso(a.resignDate)); if (c) return c; }
+        return String(a.id).localeCompare(String(b.id));
+    });
+    sel.innerHTML = sorted.map(e => `<option value="${sepEsc(e.id)}">${sepEsc(e.id)} [${sepEsc(e.status)}] - ${sepEsc(e.name)}${e.resignDate ? '（離職 ' + sepEsc(sepIso(e.resignDate)) + '）' : ''}</option>`).join('');
+    if (curVal && employees.some(e => e.id === curVal)) sel.value = curVal;
+
+    const fd = document.getElementById('sep-fill-date');
+    if (fd && !fd.value) fd.value = sepToday();
+    const wp = document.getElementById('sep-workplace');
+    if (wp && !wp.value) wp.value = sepCityFromAddress(companyInfo.address);
+
+    if (sel.value !== _sepAutoEmpId) sepApplyEmpDefaults();
+    renderSeparationPreview();
+}
+
+// ── 選擇員工後自動帶入：工資、電話、定期契約起訖日 ──
+function sepApplyEmpDefaults() {
+    const sel = document.getElementById('sep-emp-selector');
+    _sepAutoEmpId = sel ? sel.value : null;
+    const emp = employees.find(e => e.id === _sepAutoEmpId);
+    if (!emp) return;
+    const set = (id, val) => { const el = document.getElementById(id); if (el) el.value = val; };
+    set('sep-wage', sepDefaultWage(emp));
+    set('sep-phone', emp.phone || '');
+    set('sep-contract-start', sepIso(emp.arrival));
+    set('sep-contract-end', sepIso(emp.resignDate));
+}
+function onSepEmpChange() { sepApplyEmpDefaults(); renderSeparationPreview(); }
+
+// ── 缺漏資料提示（只顯示在畫面上，不會列印）──
+function sepMissingInfo(emp, o) {
+    const ci = companyInfo || {};
+    const empMiss = [['birthday', '出生日期'], ['identityId', '身分證字號'], ['registerAddress', '戶籍地址'], ['resignDate', '離職日']]
+        .filter(([k]) => !emp[k]).map(([, n]) => n);
+    const coMiss = [['address', '公司地址'], ['insuranceNo', '保險證字號'], ['phone', '投保單位電話'], ['contactName', '聯絡人'], ['contactPhone', '聯絡人電話']]
+        .filter(([k]) => !ci[k]).map(([, n]) => n);
+    const msgs = [];
+    if (!o.reason) msgs.push('尚未選擇 <b>離職原因</b>');
+    else if (o.reason === 'other' && !o.otherText) msgs.push('選「其他」須填寫 <b>原因說明</b>');
+    if (empMiss.length) msgs.push(`員工資料缺少 <b>${empMiss.join('、')}</b>（請到「人事資料管理」補齊）`);
+    if (coMiss.length) msgs.push(`公司資料缺少 <b>${coMiss.join('、')}</b>（請到「公司及人事設定」補齊）`);
+    return msgs;
+}
+
+// ── 預覽 ──
+function renderSeparationPreview() {
+    const wrapper = document.getElementById('sep-wrapper');
+    if (!wrapper) return;
+    const v = id => (document.getElementById(id)?.value || '').trim();
+    const reason = v('sep-reason');
+    document.getElementById('sep-other-box')?.classList.toggle('hidden', reason !== 'other');
+    document.getElementById('sep-contract-box')?.classList.toggle('hidden', reason !== 'contract');
+
+    const emp = employees.find(e => e.id === v('sep-emp-selector'));
+    if (!emp) {
+        wrapper.innerHTML = `<div class="max-w-xl mx-auto bg-white p-8 rounded-2xl border border-slate-300 text-center text-slate-400">尚無員工資料，請先到「人事資料管理」新增員工</div>`;
+        return;
+    }
+    const o = {
+        fillDate: v('sep-fill-date'), reason, otherText: v('sep-other-text'),
+        contractStart: v('sep-contract-start'), contractEnd: v('sep-contract-end'),
+        wage: v('sep-wage'), workplace: v('sep-workplace'), phone: v('sep-phone')
+    };
+    const msgs = sepMissingInfo(emp, o);
+    const tip = msgs.length
+        ? `<div class="no-print bg-amber-50 border border-amber-200 text-amber-800 text-xs rounded-lg px-4 py-2.5 mb-3 leading-relaxed">⚠️ 下列欄位目前空白，列印後需手寫：<br>${msgs.join('<br>')}</div>`
+        : '';
+    wrapper.innerHTML = `<style>${sepFormCss()}</style>${tip}<div class="sep-scroll"><div id="sep-print-area" class="sep-paper">${buildSeparationHtml(emp, o)}</div></div>`;
+}
+
+// ── 表單樣式（預覽與列印共用）──
+function sepFormCss() {
+    const KAI  = `"DFKai-SB","BiauKai","標楷體","Kaiti TC","TW-Kai","Noto Serif CJK TC","Noto Serif TC",serif`;
+    const MING = `"PMingLiU","新細明體","MingLiU","細明體","Noto Serif CJK TC","Noto Serif TC","Source Han Serif TC","Songti TC",serif`;
+    const HEI  = `"Microsoft JhengHei","微軟正黑體","PingFang TC","Noto Sans CJK TC","Noto Sans TC",sans-serif`;
+    return `
+.sep-scroll{overflow-x:auto;padding:2px 0 12px}
+.sep-paper{width:210mm;min-height:297mm;margin:0 auto;padding:8mm 15mm;background:#fff;color:#000;box-shadow:0 1px 4px rgba(15,23,42,.18);box-sizing:border-box}
+.sep-form{width:180mm;margin:0 auto;font-family:${MING};font-size:11pt;line-height:1.25;color:#000;text-align:left}
+.sep-form *{box-sizing:border-box}
+.sep-val{font-family:${KAI};font-size:12pt;white-space:nowrap}
+.sep-head{display:flex;align-items:flex-end;justify-content:space-between;height:13mm;margin-bottom:.6mm}
+.sep-notice{font-weight:700;font-size:11.5pt;white-space:nowrap;padding-bottom:.8mm}
+.sep-title{font-weight:700;font-size:23pt;line-height:1;letter-spacing:.2em;margin-right:-.2em;white-space:nowrap;padding-bottom:2.2mm}
+.sep-fill{width:61mm;height:11mm;border:.9mm solid #000;display:flex;align-items:center;padding:0 2.5mm;white-space:nowrap}
+.sep-lbl{margin-right:2mm}
+.sep-frame{border:.9mm solid #000}
+.sep-row{display:flex;height:10mm;border-bottom:.2mm solid #000}
+.sep-frame>.sep-row:last-child,.sep-bottom>.sep-row:last-child{border-bottom:0}
+.sep-c{flex:0 0 auto;display:flex;align-items:center;padding:0 2mm;border-right:.2mm solid #000;overflow:hidden;white-space:nowrap}
+.sep-c:last-child{border-right:0}
+.sep-g{flex:1 1 0;min-width:0}
+.sep-sp{justify-content:space-between;padding:0 3.5mm}
+.sep-cc{justify-content:center;text-align:center;line-height:1.3}
+.sep-ctr{justify-content:center}
+.sep-b{display:inline-block;min-width:7mm;text-align:center;font-family:${KAI};font-size:12pt}
+.sep-ymd>.sep-b{flex:1 1 0;min-width:0}
+.sep-idc{flex:1 1 0;justify-content:center;padding:0;font-size:13pt}
+.sep-xian{margin-left:auto}
+.sep-reason{flex-direction:column;align-items:stretch;padding:0}
+.sep-r1{height:34mm;padding:1mm 2mm;line-height:5.3mm;border-bottom:.2mm solid #000;white-space:nowrap}
+.sep-ind{padding-left:6mm}
+.sep-r2{display:flex;flex:1 1 auto}
+.sep-it{display:inline-block}
+.sep-cb{display:inline-block;width:3.5mm;height:3.5mm;border:.2mm solid #000;vertical-align:-.5mm;margin-right:.5mm;position:relative;font-style:normal}
+.sep-cb.on::after{content:"";position:absolute;left:1.05mm;top:-.15mm;width:1.15mm;height:2.4mm;border:solid #000;border-width:0 .55mm .55mm 0;transform:rotate(45deg)}
+.sep-idcopy{display:flex;height:46mm;border-left:.45mm solid #000;border-right:.45mm solid #000}
+.sep-idcopy>div{flex:1 1 0;display:flex;align-items:center;justify-content:center}
+.sep-idcopy>div:first-child{flex:0 0 89.4mm;border-right:.2mm solid #000}
+.sep-side{flex:0 0 34.7mm;align-items:flex-start;padding:1mm 1.2mm;white-space:normal;text-align:justify;font-size:10pt;line-height:1.3}
+.sep-box{flex-direction:column;align-items:stretch;justify-content:flex-start;padding:1mm 1.5mm}
+.sep-top{display:flex;height:19mm}
+.sep-top>div:first-child{flex:1 1 0;min-width:0;overflow:hidden}
+.sep-stamp{width:48mm;text-align:center;line-height:1.7;font-family:${HEI};font-size:12pt}
+.sep-ln{display:flex;align-items:flex-end;height:7.6mm;white-space:nowrap}
+.sep-ul{display:inline-block;height:5.8mm;line-height:5.6mm;padding:0 1.5mm;border-bottom:.2mm solid #000;overflow:hidden;white-space:nowrap}
+.sep-bold{font-weight:700}
+.sep-bottom{border:.45mm solid #000;border-top:0}
+.sep-law{margin-top:1.2mm;padding-left:1.3em;text-indent:-1.3em;font-family:${HEI};font-weight:700;font-size:11.5pt;line-height:1.45}
+`;
+}
+
+// ── 產生離職證明書 HTML（版面比照勞動部離職證明書）──
+function buildSeparationHtml(emp, o) {
+    const ci = companyInfo || {};
+    const E = sepEsc;
+    const NUM = ['', '一', '二', '三', '四', '五', '六'];
+    const val = (text, wMm, basePt = 12, minPt = 8) =>
+        text ? `<span class="sep-val" style="font-size:${sepFitPt(text, wMm, basePt, minPt)}pt">${E(text)}</span>` : '';
+    const ymd = d => { const p = sepRoc(d); return `<span class="sep-b">${p.y}</span>年<span class="sep-b">${p.m}</span>月<span class="sep-b">${p.d}</span>日`; };
+    const cb = key => `<i class="sep-cb${o.reason === key ? ' on' : ''}"></i>`;
+    const it = (key, text, wMm) => `<span class="sep-it"${wMm ? ` style="width:${wMm}mm"` : ''}>${cb(key)}${text}</span>`;
+    const sp = t => [...t].map(ch => `<span>${ch}</span>`).join('');
+
+    const idCells = [...String(emp.identityId || '').toUpperCase().slice(0, 10).padEnd(10, ' ')]
+        .map(ch => `<div class="sep-c sep-idc sep-val">${ch === ' ' ? '' : E(ch)}</div>`).join('');
+    const wageNum = Number(String(o.wage).replace(/,/g, ''));
+    const wageText = o.wage !== '' && !isNaN(wageNum) ? wageNum.toLocaleString() + ' 元' : '';
+    const cDate = d => ymd(o.reason === 'contract' ? d : '');
+
+    return `
+<div class="sep-form">
+  <div class="sep-head">
+    <div class="sep-notice">本表粗框內各欄務必填寫，不得遺漏</div>
+    <div class="sep-title">離職證明書</div>
+    <div class="sep-fill sep-ymd"><span class="sep-lbl">填表日期</span>${ymd(o.fillDate)}</div>
+  </div>
+
+  <div class="sep-frame">
+    <div class="sep-row">
+      <div class="sep-c sep-sp" style="width:22.5mm">${sp('姓名')}</div>
+      <div class="sep-c" style="width:67.3mm">${val(emp.name, 62, 13)}</div>
+      <div class="sep-c sep-sp" style="width:30.1mm">${sp('出生日期')}</div>
+      <div class="sep-c sep-g sep-ymd">民國${ymd(emp.birthday)}</div>
+    </div>
+    <div class="sep-row">
+      <div class="sep-c sep-sp" style="width:89.8mm">${sp('身分證統一編號')}</div>
+      ${idCells}
+    </div>
+    <div class="sep-row">
+      <div class="sep-c sep-sp" style="width:22.5mm">${sp('住址')}</div>
+      <div class="sep-c" style="width:92.9mm">${val(emp.registerAddress, 88)}</div>
+      <div class="sep-c sep-sp" style="width:19.2mm">${sp('電話')}</div>
+      <div class="sep-c sep-g">${o.phone ? val(o.phone, 40) : '(　　)'}</div>
+    </div>
+    <div class="sep-row" style="height:10.8mm">
+      <div class="sep-c sep-cc" style="width:26.4mm"><div>離職當月工資<br>(新臺幣)</div></div>
+      <div class="sep-c sep-ctr" style="width:46mm">${val(wageText, 41)}</div>
+      <div class="sep-c sep-ymd" style="width:52.7mm">離職：${ymd(emp.resignDate)}</div>
+      <div class="sep-c sep-cc" style="width:19.3mm"><div>實際<br>工作地</div></div>
+      <div class="sep-c sep-g sep-ctr">${o.workplace ? val(o.workplace, 30) : '<span class="sep-xian">縣（市）</span>'}</div>
+    </div>
+    <div class="sep-row" style="height:43.5mm">
+      <div class="sep-c sep-cc" style="width:22.5mm"><div>離職原因<br>（本欄僅可<br>勾選一項）</div></div>
+      <div class="sep-c sep-g sep-reason">
+        <div class="sep-r1">
+          <div>一、非自願離職：</div>
+          <div class="sep-ind">${it('closure', '關廠', 23.3)}${it('relocate', '遷廠', 23.3)}${it('suspend', '休業', 23.3)}${it('dissolve', '解散', 23.3)}${it('bankrupt', '受破產宣告')}</div>
+          <div class="sep-ind">勞動基準法第十一條：${[1, 2, 3, 4, 5].map(n => it('a11-' + n, NUM[n] + '款', 16)).join('')}</div>
+          <div class="sep-ind">勞動基準法第十四條第一項：${[1, 2, 3, 4, 5, 6].map(n => it('a14-' + n, NUM[n] + '款', 15.2)).join('')}</div>
+          <div class="sep-ind">${it('a13', '勞動基準法第十三條但書', 53)}${it('a20', '勞動基準法第二十條')}</div>
+          <div class="sep-ind">${it('contract', '定期契約工作期滿：')}自${cDate(o.contractStart)}至${cDate(o.contractEnd)}</div>
+        </div>
+        <div class="sep-r2">
+          <div class="sep-c sep-ctr" style="width:31mm">二、${cb('voluntary')}自願離職</div>
+          <div class="sep-c sep-g">三、${cb('other')}其他<span class="sep-ul sep-g">${o.reason === 'other' ? val(o.otherText, 45, 11, 7) : ''}</span>（勾選此項者，務必文字說明）</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sep-idcopy">
+    <div>（身分證影本正面黏貼欄）</div>
+    <div>（身分證影本背面黏貼欄）</div>
+  </div>
+
+  <div class="sep-frame">
+    <div class="sep-row" style="height:52mm">
+      <div class="sep-c sep-side">投保單位證明欄(★離職證明由投保單位出具者請填本欄)</div>
+      <div class="sep-c sep-g sep-box">
+        <div class="sep-top">
+          <div>投保單位名稱：${val(ci.name, 58)}</div>
+          <div class="sep-stamp">(請加蓋印信<br>或章戳)</div>
+        </div>
+        <div class="sep-ln">保險證字號：<span class="sep-ul" style="width:40mm">${val(ci.insuranceNo, 37)}</span>投保單位電話：<span class="sep-ul sep-g">${ci.phone ? val(ci.phone, 40) : '(　　)'}</span></div>
+        <div class="sep-ln">投保單位地址：<span class="sep-ul" style="width:92mm">${val(ci.address, 89, 11)}</span></div>
+        <div class="sep-ln sep-bold" style="font-size:10.8pt">本表粗框內所記載資料內容，業經投保單位複核無誤，如有不實願負一切法律責任。</div>
+        <div class="sep-ln">投保單位聯絡人：<span class="sep-ul" style="width:30mm">${val(ci.contactName, 27)}</span>聯絡電話：<span class="sep-ul" style="width:41mm">${ci.contactPhone ? val(ci.contactPhone, 38) : '(　　)'}</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sep-bottom">
+    <div class="sep-row" style="height:25mm">
+      <div class="sep-c sep-side">主管機關證明欄(★離職證明由地方主管機關出具者請填本欄,並請加註開具原因)</div>
+      <div class="sep-c sep-g sep-box"><div>主管機關名稱：</div><div>(請蓋印信或章戳)</div></div>
+    </div>
+    <div class="sep-row" style="height:31mm">
+      <div class="sep-c sep-side">申請人自行釋明欄（★離職證明向投保單位及勞工行政機關申請無法取得者請填本欄）</div>
+      <div class="sep-c sep-g sep-box">
+        <div class="sep-ln" style="height:10.5mm"><span class="sep-ul sep-g"></span></div>
+        <div class="sep-ln" style="height:9mm"><span class="sep-ul" style="width:86mm"></span>，如有不實願負一切法律責任。</div>
+        <div class="sep-ln" style="height:9mm">申請人<span class="sep-ul" style="width:60mm"></span>（簽章）</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sep-law">※ 就業保險法第 36 條規定：以詐欺或其他不正當行為領取保險給付或為虛偽之證明、報告、陳述者，除按其領取之保險給付處以二倍罰鍰外，並應依民法請求損害賠償；其涉及刑責者，移送司法機關辦理。</div>
+</div>`;
+}
+
+// ── 列印 / 存 PDF（開新視窗，A4 一頁）──
+function printSeparation() {
+    const area = document.getElementById('sep-print-area');
+    const emp = employees.find(e => e.id === document.getElementById('sep-emp-selector')?.value);
+    if (!area || !emp) { alert('請先選擇員工！'); return; }
+    const reason = document.getElementById('sep-reason').value;
+    if (!reason && !confirm('尚未選擇離職原因，列印後須手寫勾選。確定要繼續列印嗎？')) return;
+    if (reason === 'other' && !document.getElementById('sep-other-text').value.trim()
+        && !confirm('選「其他」必須文字說明，目前說明為空白。確定要繼續列印嗎？')) return;
+
+    const printWin = window.open('', '_blank', 'width=900,height=1000');
+    if (!printWin) {
+        alert('⚠️ 瀏覽器封鎖了彈出視窗，請允許此網站的彈出視窗後再試一次（網址列通常會出現「已封鎖快顯視窗」提示，點擊後選擇「一律允許」）。');
+        return;
+    }
+    const css = sepFormCss() + `
+        body{margin:0;background:#e2e8f0;padding:24px 0}
+        @page{size:A4 portrait;margin:8mm 15mm}
+        @media print{body{background:#fff;padding:0}.no-print{display:none!important}.sep-paper{width:auto;min-height:0;padding:0;margin:0;box-shadow:none}}`;
+    printWin.document.write(`<!DOCTYPE html><html lang="zh-TW"><head><meta charset="UTF-8"><title>離職證明書_${sepEsc(emp.name)}</title><style>${css}</style></head><body>`
+        + area.outerHTML
+        + `<div class="no-print" style="text-align:center;padding:24px;font-family:'Microsoft JhengHei','PingFang TC',sans-serif;">`
+        + `<button onclick="window.print()" style="padding:10px 32px;font-size:14px;background:#1e293b;color:white;border:none;border-radius:8px;cursor:pointer;margin-right:12px;font-weight:bold;">🖨️ 列印 / 儲存 PDF</button>`
+        + `<button onclick="window.close()" style="padding:10px 24px;font-size:14px;background:#cbd5e1;border:none;border-radius:8px;cursor:pointer;">關閉</button>`
+        + `<p style="margin:12px 0 0;font-size:12px;color:#475569;">列印時請選 A4、縮放 100%，並取消勾選「頁首及頁尾」，即可完整印在一頁。</p>`
+        + `</div></body></html>`);
+    printWin.document.close();
+    printWin.focus();
+}
+
 function deleteData(type, id) {
     if(!confirm("確定刪除此項目嗎？")) return;
     if(type === 'emp') employees = employees.filter(e => e.id !== id);
@@ -5843,7 +6279,7 @@ renderLeaveOverview(); renderCalculation();
     dashEmpSelect.innerHTML = `<option value="">-- 全月員工 --</option>` + employees.map(e => `<option value="${e.id}">${e.id} [${e.dept || '未分類'}] - ${e.name}</option>`).join('');
     dashEmpSelect.value = savedDashVal;
     
-    renderDashboard(); syncPayslipStaffDropdown();syncCertStaffDropdown();
+    renderDashboard(); syncPayslipStaffDropdown();syncCertStaffDropdown();syncSepStaffDropdown();
     renderInsuranceOps();
     renderSalaryDeductionItems();
     updateCompanyDisplays();
@@ -7427,9 +7863,7 @@ async function pushAllToFirebase() {
     <button onclick="switchTab('calculation')" class="flex flex-col items-center justify-center gap-0.5 flex-1 active:bg-slate-100">
         <span class="text-xl">🧮</span><span class="text-[9px] font-medium text-slate-600">薪資計算</span>
     </button>
-    <button onclick="switchTab('payslip')" class="flex flex-col items-center justify-center gap-0.5 flex-1 active:bg-slate-100">
-        <span class="text-xl">📄</span><span class="text-[9px] font-medium text-slate-600">薪資單</span>
-    </button>
+   
     <button onclick="switchTab('insurance-ops')" class="flex flex-col items-center justify-center gap-0.5 flex-1 active:bg-slate-100">
         <span class="text-xl">🏥</span><span class="text-[9px] font-medium text-slate-600">勞健保</span>
     </button>

@@ -486,6 +486,13 @@
     <main class="flex-1 overflow-y-auto p-4 sm:p-8 pb-24 md:pb-8">
         
         <div id="tab-employees" class="tab-content hidden space-y-4">
+<!-- 子分頁切換列：公司及人事設定 -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-white p-2 rounded-xl border border-slate-200 w-full no-print">
+    <button onclick="switchTab('company-settings')" class="px-2 sm:px-4 py-2 rounded-lg text-sm font-bold transition bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">🏢 公司基本資料</button>
+    <button onclick="switchTab('employees')" class="px-2 sm:px-4 py-2 rounded-lg text-sm font-bold transition bg-slate-900 text-white">👥 人事資料</button>
+    <button onclick="switchTab('starting-salary')" class="px-2 sm:px-4 py-2 rounded-lg text-sm font-bold transition bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">💰 到職薪資</button>
+    <button onclick="switchTab('salary-adjustments')" class="px-2 sm:px-4 py-2 rounded-lg text-sm font-bold transition bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">📈 員工調薪</button>
+</div>
             <div class="flex justify-between items-center">
                 <div class="flex items-center gap-2">
                     <span class="text-xs font-medium text-slate-500">篩選員工：</span>
@@ -525,6 +532,13 @@
         </div>
 
         <div id="tab-starting-salary" class="tab-content hidden space-y-4">
+<!-- 子分頁切換列：公司及人事設定 -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-white p-2 rounded-xl border border-slate-200 w-full no-print">
+    <button onclick="switchTab('company-settings')" class="px-2 sm:px-4 py-2 rounded-lg text-sm font-bold transition bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">🏢 公司基本資料</button>
+    <button onclick="switchTab('employees')" class="px-2 sm:px-4 py-2 rounded-lg text-sm font-bold transition bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">👥 人事資料</button>
+    <button onclick="switchTab('starting-salary')" class="px-2 sm:px-4 py-2 rounded-lg text-sm font-bold transition bg-slate-900 text-white">💰 到職薪資</button>
+    <button onclick="switchTab('salary-adjustments')" class="px-2 sm:px-4 py-2 rounded-lg text-sm font-bold transition bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">📈 員工調薪</button>
+</div>
             <div class="flex justify-between items-center">
                 <div class="flex items-center gap-2">
                     <span class="text-xs font-medium text-slate-500">篩選員工薪資：</span>
@@ -565,12 +579,22 @@
         </div>
 
         <div id="tab-salary-adjustments" class="tab-content hidden space-y-4">
-            <div class="flex justify-between items-center">
+<!-- 子分頁切換列：公司及人事設定 -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-white p-2 rounded-xl border border-slate-200 w-full no-print">
+    <button onclick="switchTab('company-settings')" class="px-2 sm:px-4 py-2 rounded-lg text-sm font-bold transition bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">🏢 公司基本資料</button>
+    <button onclick="switchTab('employees')" class="px-2 sm:px-4 py-2 rounded-lg text-sm font-bold transition bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">👥 人事資料</button>
+    <button onclick="switchTab('starting-salary')" class="px-2 sm:px-4 py-2 rounded-lg text-sm font-bold transition bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">💰 到職薪資</button>
+    <button onclick="switchTab('salary-adjustments')" class="px-2 sm:px-4 py-2 rounded-lg text-sm font-bold transition bg-slate-900 text-white">📈 員工調薪</button>
+</div>
+           <div class="flex flex-wrap justify-between items-center gap-2">
                 <div class="flex items-center gap-2">
                     <span class="text-xs font-medium text-slate-500">篩選員工調薪：</span>
                     <select id="sa-select-filter" onchange="renderAdjustments()" class="bg-white border border-slate-300 rounded-lg p-2 text-sm w-56"></select>
                 </div>
-                <button onclick="openSAModal()" class="bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-slate-800 transition">＋ 新增調薪紀錄</button>
+                <div class="flex items-center gap-2">
+                    <button onclick="openBatchSAModal()" class="bg-white text-slate-700 border border-slate-300 px-4 py-2 rounded-lg text-sm font-medium hover:bg-slate-50 transition whitespace-nowrap">📊 批次調薪</button>
+                    <button onclick="openSAModal()" class="bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-slate-800 transition whitespace-nowrap">＋ 新增調薪紀錄</button>
+                </div>
             </div>
             <div class="bg-white rounded-2xl border border-slate-200 overflow-auto max-h-[65vh] shadow-xs">
                 <table class="w-full text-left text-sm min-w-[1100px] sticky-table" style="--sticky-col1-w:110px">
@@ -1445,28 +1469,13 @@
 
        <!-- ===== 公司資料設定 ===== -->
         <div id="tab-company-settings" class="tab-content hidden space-y-6">
-            <!-- ══ 人事資料管理入口 ══ -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <button onclick="switchTab('employees')"
-                        class="bg-white border border-slate-200 rounded-2xl p-5 text-left hover:bg-slate-50 hover:border-indigo-300 hover:shadow transition shadow-xs">
-                    <div class="text-2xl mb-2">👥</div>
-                    <div class="font-bold text-slate-800 text-sm">人事資料管理</div>
-                    <div class="text-xs text-slate-400 mt-1">員工基本資料、到職離職管理</div>
-                </button>
-                <button onclick="switchTab('starting-salary')"
-                        class="bg-white border border-slate-200 rounded-2xl p-5 text-left hover:bg-slate-50 hover:border-indigo-300 hover:shadow transition shadow-xs">
-                    <div class="text-2xl mb-2">💰</div>
-                    <div class="font-bold text-slate-800 text-sm">到職薪資設定</div>
-                    <div class="text-xs text-slate-400 mt-1">薪資結構、勞健保保費設定</div>
-                </button>
-                <button onclick="switchTab('salary-adjustments')"
-                        class="bg-white border border-slate-200 rounded-2xl p-5 text-left hover:bg-slate-50 hover:border-indigo-300 hover:shadow transition shadow-xs">
-                    <div class="text-2xl mb-2">📈</div>
-                    <div class="font-bold text-slate-800 text-sm">員工調薪紀錄</div>
-                    <div class="text-xs text-slate-400 mt-1">薪資調整歷史記錄</div>
-                </button>
-            </div>
-
+            <!-- 子分頁切換列：公司及人事設定 -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-white p-2 rounded-xl border border-slate-200 w-full no-print">
+    <button onclick="switchTab('company-settings')" class="px-2 sm:px-4 py-2 rounded-lg text-sm font-bold transition bg-slate-900 text-white">🏢 公司基本資料</button>
+    <button onclick="switchTab('employees')" class="px-2 sm:px-4 py-2 rounded-lg text-sm font-bold transition bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">👥 人事資料</button>
+    <button onclick="switchTab('starting-salary')" class="px-2 sm:px-4 py-2 rounded-lg text-sm font-bold transition bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">💰 到職薪資</button>
+    <button onclick="switchTab('salary-adjustments')" class="px-2 sm:px-4 py-2 rounded-lg text-sm font-bold transition bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">📈 員工調薪</button>
+</div>
             <!-- 設定卡片區塊（單欄滿版佈局） -->
             <div class="flex flex-col gap-6 w-full max-w-5xl">    
                 <!-- 1. 公司基本資料卡片 -->
@@ -2290,8 +2299,14 @@ const ot2Pay = sal.type === '月薪制' ? Math.ceil(ot2Hours * (rawCombinedBase 
             }
         }
 
-        const insuredDays = Math.min(enrollDays, resignDays);
-        const dayRatio = insuredDays / daysInMonth;
+                // 勞保自付（無費明細時的備援算法）：每月以30日計，規則同勞健保費明細
+        const _aDay = safeArrival && safeArrival.substring(0, 7) === targetMonth ? Number(safeArrival.split('-')[2]) : null;
+        const _rDay = safeResign  && safeResign.substring(0, 7)  === targetMonth ? Number(safeResign.split('-')[2])  : null;
+        let _days = 30;
+        if (_aDay && _rDay)                      _days = _rDay - _aDay + 1;            // 當月加退保：退保日 - 加保日 + 1
+        else if (_aDay)                          _days = Math.max(1, 30 - _aDay + 1);  // 非1號加保：30 - 加保日 + 1
+        else if (_rDay && _rDay !== daysInMonth) _days = _rDay;                        // 非當月最後一天退保：退保日 = 天數
+        const dayRatio = Math.max(0, Math.min(30, _days)) / 30;
 
         let salaryRatio = 1;
         if (isArrivalPartial || isResignPartial) {
@@ -4337,10 +4352,7 @@ function showAccountingEntries(targetMonth) {
             }
         });
 
-if (targetMonth && wageArrearsManual[targetMonth] !== undefined) {
-            WA_all = wageArrearsManual[targetMonth];
-        }
-        // 墊償基金：併入「勞保費」，依「墊償基金費用歸屬部門」設定歸屬單一部門；未設定則併入勞保分攤池
+WA_all = getWageArrearsTotal(targetMonth);   // 手動輸入優先；否則先加總再四捨五入        // 墊償基金：併入「勞保費」，依「墊償基金費用歸屬部門」設定歸屬單一部門；未設定則併入勞保分攤池
         if (wageArrearsDept && wageArrearsDept !== '未分類' && wageArrearsDept !== '跑館') {
             if (!insByDept[wageArrearsDept]) insByDept[wageArrearsDept] = { health:0, labor:0, pension:0 };
             insByDept[wageArrearsDept].labor += WA_all;
@@ -6072,6 +6084,402 @@ function printSeparation() {
     printWin.focus();
 }
 
+// =========================================================================
+// 📊 批次調薪：一次多人／勾選調薪項目／依百分比或金額／顯示調薪前後對照
+// =========================================================================
+var BSA_ITEMS = [
+    { key: 'base',         label: '本薪/時薪' },
+    { key: 'jobAllowance', label: '職務加給' },
+    { key: 'allowance',    label: '職務津貼' },
+    { key: 'meal',         label: '伙食津貼' },
+    { key: 'otherAllow1',  label: '其他加給1' },
+    { key: 'otherAllow2',  label: '其他加給2' }
+];
+
+function bsaEsc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function bsaFmt(n) { return (Number(n) || 0).toLocaleString(); }
+function bsaSigned(n) { return (n > 0 ? '+' : '') + bsaFmt(n); }
+function bsaLabel(key) { return (BSA_ITEMS.find(i => i.key === key) || {}).label || key; }
+function bsaHasSalary(empId) {
+    return startingSalaries.some(s => s.empId === empId) || salaryAdjustments.some(a => a.empId === empId);
+}
+
+// ── 開啟視窗（第一次開啟時自動建立畫面）──
+function openBatchSAModal() {
+    let modal = document.getElementById('batch-sa-modal');
+    if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'batch-sa-modal';
+        modal.className = 'fixed inset-0 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center hidden no-print z-50 p-2 sm:p-4';
+        modal.innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 w-full max-w-5xl max-h-[94vh] flex flex-col overflow-hidden shadow-xl">
+            <div class="p-4 bg-slate-50 border-b border-slate-200 font-bold text-sm text-slate-700 flex justify-between items-center">
+                <span>📊 批次調薪（多人／百分比或金額）</span>
+                <button onclick="closeBatchSAModal()" class="text-slate-400 hover:text-slate-700 text-lg leading-none px-1">✕</button>
+            </div>
+            <div id="bsa-body" class="p-4 sm:p-6 space-y-5 overflow-y-auto text-sm flex-1"></div>
+            <div class="p-4 bg-slate-50 border-t border-slate-200 flex justify-end gap-2 text-sm">
+                <button onclick="closeBatchSAModal()" class="px-4 py-2 border border-slate-300 rounded-lg text-slate-700 hover:bg-slate-100">取消</button>
+                <button id="bsa-confirm" onclick="bsaApply()" class="px-4 py-2 bg-slate-900 text-white rounded-lg hover:bg-slate-800">✅ 確認調薪</button>
+            </div>
+        </div>`;
+        document.body.appendChild(modal);
+    }
+    const today = new Date();
+    const ym = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0');
+    const active = employees.filter(e => e.status === '在職').sort((a, b) => String(a.id).localeCompare(String(b.id)));
+
+    const empList = active.map(e => {
+        const ok = bsaHasSalary(e.id);
+        const hourly = ok && (getEffectiveSalary(e.id, ym) || {}).type === '時薪制';
+        return `<label class="flex items-center gap-2 px-2 py-1.5 rounded-lg ${ok ? 'hover:bg-slate-50 cursor-pointer' : 'opacity-50'}">
+                    <input type="checkbox" class="bsa-emp" value="${bsaEsc(e.id)}" ${ok ? '' : 'disabled'} onchange="bsaUpdate()">
+                    <span class="font-medium text-slate-800">${bsaEsc(e.id)} ${bsaEsc(e.name)}</span>
+                    <span class="text-[10px] bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded">${bsaEsc(e.dept || '')}</span>
+                    ${hourly ? '<span class="text-[10px] bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded">時薪制</span>' : ''}
+                    ${ok ? '' : '<span class="text-[10px] text-rose-500">尚無薪資資料</span>'}
+                </label>`;
+    }).join('') || '<p class="text-slate-400 p-2">目前沒有在職員工</p>';
+
+    document.getElementById('bsa-body').innerHTML = `
+        <div>
+            <div class="flex items-center justify-between mb-2">
+                <p class="font-bold text-slate-700">① 選擇員工 <span id="bsa-count" class="text-xs font-normal text-slate-400"></span></p>
+                <div class="flex gap-2 text-xs">
+                    <button onclick="bsaToggleAll(true)" class="px-2.5 py-1 border border-slate-300 rounded-lg hover:bg-slate-50">全選</button>
+                    <button onclick="bsaToggleAll(false)" class="px-2.5 py-1 border border-slate-300 rounded-lg hover:bg-slate-50">清除</button>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1 max-h-44 overflow-y-auto border border-slate-200 rounded-xl p-2">${empList}</div>
+        </div>
+
+        <div>
+            <p class="font-bold text-slate-700 mb-2">② 勾選調薪項目 <span id="bsa-item-hint" class="text-xs font-normal text-slate-400"></span></p>
+            <div class="flex flex-wrap gap-x-5 gap-y-2">
+                ${BSA_ITEMS.map(it => `<label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="bsa-item" value="${it.key}" ${it.key === 'base' ? 'checked' : ''} onchange="bsaUpdate()"> ${it.label}</label>`).join('')}
+            </div>
+        </div>
+
+        <div>
+            <p class="font-bold text-slate-700 mb-2">③ 調薪幅度與分配方式</p>
+            <div class="space-y-3">
+                <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+                    <div class="flex gap-4">
+                        <label class="flex items-center gap-1.5 cursor-pointer"><input type="radio" name="bsa-mode" value="pct" checked onchange="bsaUpdate()"> 依百分比（%）</label>
+                        <label class="flex items-center gap-1.5 cursor-pointer"><input type="radio" name="bsa-mode" value="amt" onchange="bsaUpdate()"> 依金額（元）</label>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input id="bsa-value" type="number" step="any" placeholder="例：3" oninput="bsaUpdate()" class="p-2 border border-slate-300 rounded-lg w-28">
+                        <span id="bsa-unit" class="text-slate-600">%</span>
+                        <span id="bsa-hint" class="text-xs text-slate-400"></span>
+                    </div>
+                </div>
+
+                <div class="border border-slate-200 rounded-xl p-3 space-y-2.5">
+                    <p class="text-xs font-medium text-slate-500">分配方式（選一種）</p>
+                    <label class="flex items-start gap-2 cursor-pointer">
+                        <input type="radio" name="bsa-dist" value="same" checked onchange="bsaUpdate()" class="mt-1">
+                        <span><span class="font-medium text-slate-700">各勾選項目同一數值</span>
+                            <span class="block text-xs text-slate-400">每個勾選的項目，各自套用上面的數值</span></span>
+                    </label>
+                    <label class="flex items-start gap-2 cursor-pointer">
+                        <input type="radio" name="bsa-dist" value="each" onchange="bsaUpdate()" class="mt-1">
+                        <span><span class="font-medium text-slate-700">個別項目調薪</span>
+                            <span class="block text-xs text-slate-400">每個勾選的項目分別輸入自己的數值（不使用上面的數值）</span></span>
+                    </label>
+                    <div id="bsa-each-box" class="hidden pl-6 space-y-2">
+                        <div class="flex flex-wrap gap-x-5 gap-y-2">
+                            ${BSA_ITEMS.map(it => `<label class="bsa-iv-wrap hidden items-center gap-1.5" data-key="${it.key}">
+                                <span class="text-slate-600">${it.label}</span>
+                                <input type="number" step="any" class="bsa-iv p-1.5 border border-slate-300 rounded-lg w-24" data-key="${it.key}" oninput="bsaUpdate()">
+                                <span class="bsa-iv-unit text-slate-500">%</span></label>`).join('')}
+                        </div>
+                        <p id="bsa-each-empty" class="hidden text-xs text-slate-400">請先在 ② 勾選要調整的項目。</p>
+                    </div>
+                    <label class="flex items-start gap-2 cursor-pointer">
+                        <input type="radio" name="bsa-dist" value="merge" onchange="bsaUpdate()" class="mt-1">
+                        <span><span class="font-medium text-slate-700">合併調薪於某一項目</span>
+                            <span class="block text-xs text-slate-400">勾選項目合計後計算，調整金額全部加在：
+                                <select id="bsa-target" onchange="bsaPickTarget()" class="p-1 border border-slate-300 rounded-lg text-sm text-slate-700 bg-white">
+                                    ${BSA_ITEMS.map(it => `<option value="${it.key}">${it.label}</option>`).join('')}
+                                </select></span></span>
+                    </label>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium mb-1 text-slate-600">生效月份</label>
+                    <input id="bsa-month" type="month" value="${ym}" onchange="bsaUpdate()" class="p-2 border border-slate-300 rounded-lg">
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <p class="font-bold text-slate-700 mb-2">④ 調薪前後對照</p>
+            <div id="bsa-notice" class="space-y-1.5 mb-2"></div>
+            <div id="bsa-preview"></div>
+        </div>`;
+    modal.classList.remove('hidden');
+    bsaUpdate();
+}
+function closeBatchSAModal() {
+    const m = document.getElementById('batch-sa-modal');
+    if (m) m.classList.add('hidden');
+}
+function bsaToggleAll(on) {
+    document.querySelectorAll('#bsa-body .bsa-emp:not(:disabled)').forEach(c => { c.checked = on; });
+    bsaUpdate();
+}
+function bsaPickTarget() {            // 選了「合併於某一項目」的下拉選單，自動切到合併調薪
+    const r = document.querySelector('#bsa-body input[name="bsa-dist"][value="merge"]');
+    if (r) r.checked = true;
+    bsaUpdate();
+}
+
+// ── 讀取畫面上的設定 ──
+function bsaCollect() {
+    const q = sel => [...document.querySelectorAll(sel)];
+    const itemVals = {};
+    q('#bsa-body .bsa-iv').forEach(i => { itemVals[i.dataset.key] = Number(i.value) || 0; });
+    return {
+        empIds: q('#bsa-body .bsa-emp:checked').map(c => c.value),
+        items:  q('#bsa-body .bsa-item:checked').map(c => c.value),
+        mode:   (document.querySelector('#bsa-body input[name="bsa-mode"]:checked') || {}).value || 'pct',
+        dist:   (document.querySelector('#bsa-body input[name="bsa-dist"]:checked') || {}).value || 'same',
+        value:  Number(document.getElementById('bsa-value').value) || 0,
+        itemVals,
+        target: (document.getElementById('bsa-target') || {}).value || 'base',
+        month:  document.getElementById('bsa-month').value
+    };
+}
+
+// ── 是否已輸入可計算的內容 ──
+function bsaHasInput(st) {
+    if (st.dist === 'each')  return st.items.some(k => st.itemVals[k]);
+    if (st.dist === 'merge') return st.value !== 0 && (st.mode === 'amt' || st.items.length > 0);
+    return st.value !== 0 && st.items.length > 0;
+}
+
+// ── 計算每位員工調整前／後金額 ──
+function bsaCompute(st) {
+    const calc = (b, v) => Math.max(0, st.mode === 'pct' ? Math.round(b * (1 + v / 100)) : Math.round(b + v));
+    const rows = [];
+    st.empIds.forEach(id => {
+        const emp = employees.find(e => e.id === id);
+        if (!emp) return;
+        const sal = getEffectiveSalary(id, st.month) || {};
+        const before = {}, after = {};
+        BSA_ITEMS.forEach(it => { const b = Number(sal[it.key]) || 0; before[it.key] = b; after[it.key] = b; });
+        let note = '';
+
+        if (st.dist === 'merge') {
+            // 合併：百分比＝勾選項目合計 × %；金額＝只加一次；調整金額全部加在目標項目
+            const combined = st.mode === 'pct' ? st.items.reduce((s, k) => s + before[k], 0) : 0;
+            if (st.value && (st.mode === 'amt' || combined > 0)) {
+                const delta = st.mode === 'pct' ? Math.round(combined * st.value / 100) : Math.round(st.value);
+                after[st.target] = Math.max(0, before[st.target] + delta);
+                note = st.mode === 'pct'
+                    ? `合併基礎 ${bsaFmt(combined)} × ${st.value}% = ${bsaSigned(delta)}，全加在${bsaLabel(st.target)}`
+                    : `${bsaSigned(delta)} 全加在${bsaLabel(st.target)}`;
+                if (after[st.target] !== before[st.target] + delta) note += '（調整後不低於 0）';
+            }
+        } else if (st.dist === 'each') {
+            // 個別：每個勾選項目用自己的數值
+            st.items.forEach(k => { if (st.itemVals[k]) after[k] = calc(before[k], st.itemVals[k]); });
+        } else {
+            // 同一數值：每個勾選項目各自套用
+            st.items.forEach(k => { if (st.value) after[k] = calc(before[k], st.value); });
+        }
+
+        const sum = o => BSA_ITEMS.reduce((s, it) => s + o[it.key], 0);
+        rows.push({
+            emp, sal, before, after, note,
+            bTotal: sum(before), aTotal: sum(after),
+            changed: BSA_ITEMS.some(it => before[it.key] !== after[it.key]),
+            hourly: sal.type === '時薪制',
+            exist: salaryAdjustments.find(a => a.empId === id && a.month === st.month) || null
+        });
+    });
+    return rows;
+}
+
+// ── 更新預覽畫面 ──
+function bsaUpdate() {
+    const st = bsaCollect();
+    const pct = st.mode === 'pct';
+    const merge = st.dist === 'merge', each = st.dist === 'each';
+
+    // 欄位顯示／停用／提示文字
+    const unitTxt = pct ? '%' : '元';
+    document.getElementById('bsa-unit').textContent = unitTxt;
+    const val = document.getElementById('bsa-value');
+    val.disabled = each;
+    val.classList.toggle('bg-slate-100', each);
+    document.getElementById('bsa-hint').textContent = each ? '（個別項目調薪請在下方各項目輸入）' : '正數＝加薪、負數＝減薪';
+    document.getElementById('bsa-item-hint').textContent =
+        each ? '（勾選要調整的項目）' :
+        merge ? (pct ? '（勾選項目的合計＝百分比的計算基礎）' : '（合併＋金額：金額只加在選定項目一次，不受勾選影響）') :
+        '（每個勾選項目各自調整）';
+    document.getElementById('bsa-each-box').classList.toggle('hidden', !each);
+    document.querySelectorAll('#bsa-body .bsa-iv-wrap').forEach(w => {
+        w.classList.toggle('hidden', !st.items.includes(w.dataset.key));
+        w.querySelector('.bsa-iv-unit').textContent = unitTxt;
+    });
+    document.getElementById('bsa-each-empty').classList.toggle('hidden', !each || st.items.length > 0);
+    document.getElementById('bsa-target').classList.toggle('opacity-50', !merge);
+    const total = document.querySelectorAll('#bsa-body .bsa-emp:not(:disabled)').length;
+    document.getElementById('bsa-count').textContent = `（已選 ${st.empIds.length} / ${total} 人）`;
+
+    const rows = bsaCompute(st);
+    const changedRows = rows.filter(r => r.changed);
+    const btn = document.getElementById('bsa-confirm');
+    btn.textContent = `✅ 確認調薪（${changedRows.length} 人）`;
+    btn.disabled = changedRows.length === 0 || !/^\d{4}-\d{2}$/.test(st.month);
+    btn.classList.toggle('opacity-50', btn.disabled);
+    btn.classList.toggle('cursor-not-allowed', btn.disabled);
+
+    // 提示訊息
+    const notes = [];
+    const needItems = !(merge && !pct);
+    if (!st.empIds.length) notes.push(['slate', '請先在上方勾選要調薪的員工。']);
+    else if (needItems && !st.items.length) notes.push(['slate', merge ? '請在 ② 至少勾選一個項目（作為合併計算的基礎）。' : '請在 ② 至少勾選一個調薪項目。']);
+    else if (each) { if (!st.items.some(k => st.itemVals[k])) notes.push(['slate', '請在 ③ 分別輸入各項目的調薪數值。']); }
+    else if (!st.value) notes.push(['slate', `請輸入${pct ? '調薪百分比' : '調薪金額'}。`]);
+    if (merge && pct && st.items.length && !st.items.includes(st.target))
+        notes.push(['slate', `「${bsaLabel(st.target)}」不在勾選項目內：只會接收調整金額，不計入合併計算的基礎。`]);
+    if (!/^\d{4}-\d{2}$/.test(st.month)) notes.push(['rose', '請選擇生效月份。']);
+    const existN = rows.filter(r => r.exist && r.changed).length;
+    if (existN) notes.push(['amber', `⚠️ 有 ${existN} 位員工在 ${st.month} 已有調薪紀錄，確認後會直接更新該筆（下表「調整前」已包含該筆內容）。`]);
+    const sameN = rows.filter(r => !r.changed).length;
+    if (bsaHasInput(st) && sameN) notes.push(['slate', `有 ${sameN} 位員工調整後金額與調整前相同，不會產生紀錄。`]);
+    let bigN = 0;
+    rows.forEach(r => BSA_ITEMS.forEach(it => { if (r.before[it.key] > 0 && Math.abs(r.after[it.key] - r.before[it.key]) > r.before[it.key]) bigN++; }));
+    if (bigN) notes.push(['rose', `⚠️ 有 ${bigN} 個項目調幅超過 100%（表中以紅底標示），請再確認金額，時薪制員工用「金額」調整本薪時特別要小心。`]);
+    const colors = { slate: 'bg-slate-50 text-slate-600 border-slate-200', amber: 'bg-amber-50 text-amber-800 border-amber-200', rose: 'bg-rose-50 text-rose-700 border-rose-200' };
+    document.getElementById('bsa-notice').innerHTML = notes.map(([c, t]) => `<div class="text-xs border rounded-lg px-3 py-2 ${colors[c]}">${t}</div>`).join('');
+
+    // 對照表
+    const prev = document.getElementById('bsa-preview');
+    if (!rows.length) { prev.innerHTML = '<div class="text-center text-slate-400 text-sm border border-dashed border-slate-300 rounded-xl py-8">尚未選擇員工</div>'; return; }
+    const adjKeys = merge ? [st.target] : st.items.filter(k => !each || st.itemVals[k]);     // 會被調整的欄位（✎）
+    const baseKeys = merge && pct ? st.items.filter(k => k !== st.target) : [];                // 只作為合併計算基礎的欄位（∑）
+    const cell = (r, key) => {
+        const b = r.before[key], a = r.after[key];
+        if (!adjKeys.includes(key)) return `<td class="p-2 text-right text-slate-400">${bsaFmt(b)}</td>`;
+        if (a === b) return `<td class="p-2 text-right text-slate-500">${bsaFmt(b)}</td>`;
+        const big = b > 0 && Math.abs(a - b) > b;
+        return `<td class="p-2 text-right ${big ? 'bg-rose-50' : ''}">
+                    <div class="text-[11px] text-slate-400 line-through">${bsaFmt(b)}</div>
+                    <div class="font-bold text-blue-700">${bsaFmt(a)}</div>
+                    <div class="text-[10px] ${a > b ? 'text-emerald-600' : 'text-rose-600'}">${bsaSigned(a - b)}</div>
+                </td>`;
+    };
+    const pctText = (b, a) => b > 0 ? ` (${a >= b ? '+' : ''}${((a - b) / b * 100).toFixed(1)}%)` : '';
+    const head = BSA_ITEMS.map(it => {
+        const mark = adjKeys.includes(it.key) ? ' ✎' : baseKeys.includes(it.key) ? ' ∑' : '';
+        const cls = adjKeys.includes(it.key) ? 'text-blue-700' : baseKeys.includes(it.key) ? 'text-indigo-500' : '';
+        return `<th class="p-2 text-right ${cls}">${it.label}${mark}</th>`;
+    }).join('');
+    const body = rows.map(r => `
+        <tr class="border-t border-slate-100 ${r.changed ? '' : 'opacity-70'}">
+            <td class="p-2 whitespace-nowrap">
+                <div class="font-medium text-slate-800">${bsaEsc(r.emp.name)}</div>
+                <div class="text-[10px] text-slate-400">${bsaEsc(r.emp.id)} · ${bsaEsc(r.emp.dept || '')} · ${r.hourly ? '時薪制' : '月薪制'}${r.exist ? ' · <span class="text-amber-600">更新既有紀錄</span>' : ''}</div>
+                ${r.note ? `<div class="text-[10px] text-blue-600">${bsaEsc(r.note)}</div>` : ''}
+            </td>
+            ${BSA_ITEMS.map(it => cell(r, it.key)).join('')}
+            <td class="p-2 text-right bg-emerald-50/60">
+                ${r.changed ? `<div class="text-[11px] text-slate-400 line-through">${bsaFmt(r.bTotal)}</div>` : ''}
+                <div class="font-bold text-emerald-700">${bsaFmt(r.aTotal)}</div>
+                ${r.changed ? `<div class="text-[10px] ${r.aTotal >= r.bTotal ? 'text-emerald-600' : 'text-rose-600'}">${bsaSigned(r.aTotal - r.bTotal)}${pctText(r.bTotal, r.aTotal)}</div>` : ''}
+            </td>
+        </tr>`).join('');
+
+    // 月薪制合計（時薪制的本薪是時薪，不併入）
+    const mRows = rows.filter(r => !r.hourly);
+    let foot = '';
+    if (mRows.length) {
+        const sumKey = (o, key) => mRows.reduce((s, r) => s + r[o][key], 0);
+        const bT = mRows.reduce((s, r) => s + r.bTotal, 0), aT = mRows.reduce((s, r) => s + r.aTotal, 0);
+        foot = `<tfoot><tr class="border-t-2 border-slate-300 bg-slate-50 font-medium">
+            <td class="p-2 whitespace-nowrap text-slate-700">月薪制合計 <span class="text-[10px] text-slate-400">${mRows.length} 人${rows.length > mRows.length ? '，時薪制不計入' : ''}</span></td>
+            ${BSA_ITEMS.map(it => {
+                const b = sumKey('before', it.key), a = sumKey('after', it.key);
+                return b === a ? `<td class="p-2 text-right text-slate-500">${bsaFmt(b)}</td>`
+                    : `<td class="p-2 text-right"><div class="text-[11px] text-slate-400 line-through">${bsaFmt(b)}</div><div class="font-bold text-blue-700">${bsaFmt(a)}</div></td>`;
+            }).join('')}
+            <td class="p-2 text-right bg-emerald-50">
+                ${bT !== aT ? `<div class="text-[11px] text-slate-400 line-through">${bsaFmt(bT)}</div>` : ''}
+                <div class="font-bold text-emerald-700">${bsaFmt(aT)}</div>
+                ${bT !== aT ? `<div class="text-[10px] ${aT >= bT ? 'text-emerald-600' : 'text-rose-600'}">${bsaSigned(aT - bT)}${pctText(bT, aT)}</div>` : ''}
+            </td></tr></tfoot>`;
+    }
+    prev.innerHTML = `<div class="overflow-x-auto border border-slate-200 rounded-xl">
+        <table class="w-full text-sm min-w-[820px]">
+            <thead class="bg-slate-50 text-xs text-slate-500"><tr><th class="p-2 text-left">員工</th>${head}<th class="p-2 text-right text-emerald-700 bg-emerald-50">薪資合計</th></tr></thead>
+            <tbody>${body}</tbody>${foot}
+        </table></div>
+        <p class="text-[11px] text-slate-400 mt-1.5">金額四捨五入至整數；「薪資合計」為本薪＋各項加給／津貼，時薪制員工的本薪為時薪；✎ 為本次調整的項目${baseKeys.length ? '；∑ 為計入合併計算基礎的項目' : ''}；未調整的項目維持原金額。</p>`;
+}
+
+// ── 確認調薪：寫入調薪紀錄 ──
+async function bsaApply() {
+    const st = bsaCollect();
+    if (!/^\d{4}-\d{2}$/.test(st.month)) { alert('請選擇生效月份！'); return; }
+    const rows = bsaCompute(st).filter(r => r.changed);
+    if (!rows.length) { alert('目前沒有任何金額變動，請確認員工、調薪項目與調薪數值。'); return; }
+    const sg = v => (v > 0 ? '+' : '') + bsaFmt(v) + (st.mode === 'pct' ? '%' : ' 元');
+    let desc;
+    if (st.dist === 'each')       desc = '個別項目調薪：' + st.items.filter(k => st.itemVals[k]).map(k => `${bsaLabel(k)} ${sg(st.itemVals[k])}`).join('、');
+    else if (st.dist === 'merge') desc = st.mode === 'pct'
+        ? `合併調薪：${st.items.map(bsaLabel).join('＋')} 合計 ${sg(st.value)}，全部加在「${bsaLabel(st.target)}」`
+        : `合併調薪：${sg(st.value)} 全部加在「${bsaLabel(st.target)}」`;
+    else                          desc = `${sg(st.value)}（${st.items.map(bsaLabel).join('、')} 各自調整）`;
+    if (!confirm(`確定要對 ${rows.length} 位員工調薪嗎？\n生效月份：${st.month}\n調薪方式：${desc}`)) return;
+
+    let added = 0, updated = 0;
+    const stamp = Date.now();
+    rows.forEach((r, i) => {
+        const s = r.sal;
+        const rec = {
+            id: r.exist ? r.exist.id : 'ADJ' + stamp + '_' + i,
+            empId: r.emp.id,
+            month: st.month,
+            base: r.after.base,
+            jobAllowance: r.after.jobAllowance,
+            allowance: r.after.allowance,
+            meal: r.after.meal,
+            otherAllow1: r.after.otherAllow1,
+            otherAllow1Label: s.otherAllow1Label || '',
+            otherAllow2: r.after.otherAllow2,
+            otherAllow2Label: s.otherAllow2Label || '',
+            laborIns: s.laborIns || 0,
+            healthIns: s.healthIns || 0,
+            laborPensionRate: s.laborPensionRate || 0
+        };
+        if (r.exist) { Object.assign(r.exist, rec); updated++; }
+        else { salaryAdjustments.push(rec); added++; }
+    });
+    await saveAll();
+    closeBatchSAModal();
+    bsaToast(`✅ 已完成 ${rows.length} 位員工調薪（${st.month} 生效）：新增 ${added} 筆${updated ? '、更新 ' + updated + ' 筆' : ''}`);
+}
+function bsaToast(msg) {
+    let t = document.getElementById('bsa-toast');
+    if (!t) {
+        t = document.createElement('div');
+        t.id = 'bsa-toast';
+        t.className = 'fixed left-1/2 bottom-24 md:bottom-8 bg-slate-900 text-white text-sm px-4 py-2.5 rounded-xl shadow-lg z-[60] no-print';
+        t.style.transform = 'translateX(-50%)';
+        document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.style.display = 'block';
+    clearTimeout(t._tm);
+    t._tm = setTimeout(() => { t.style.display = 'none'; }, 4000);
+}
+
 function deleteData(type, id) {
     if(!confirm("確定刪除此項目嗎？")) return;
     if(type === 'emp') employees = employees.filter(e => e.id !== id);
@@ -6805,14 +7213,8 @@ let healthCompany = identity === '負責人' ? 0 : Math.round(healthGrade * hiRa
        if (addRecord && removeRecord) {
             activeDays = removeDay - addDay + 1;
         } else if (addRecord) {
-            // 當月>30天且在30號加保，加保天數 = 30 - 未加保天數
-            if (daysInMonth > 30 && addDay === 30) {
-                const uninsuredDays = addDay - 1;
-                activeDays = 30 - uninsuredDays; 
-            } else {
-                // 其餘狀況：加保天數 = 實際加保天數 (當月天數 - 加保日 + 1)
-                activeDays = daysInMonth - addDay + 1;
-            }
+                // 非1號加保：加保天數 = 30 - 加保日 + 1（每月一律以30日計，至少1天）
+            activeDays = Math.max(1, 30 - addDay + 1);
         } else if (removeRecord) {
             // 若為當月最後一天退保，天數算滿 30 天（全月計費）
             if (removeDay === daysInMonth) {
@@ -6834,14 +7236,8 @@ let healthCompany = identity === '負責人' ? 0 : Math.round(healthGrade * hiRa
            if (safeArrival && safeArrival.substring(0,7) === month && safeResign && safeResign.substring(0,7) === month) {
                 activeDays = rDay - aDay + 1;
             } else if (safeArrival && safeArrival.substring(0,7) === month) {
-                // 當月>30天且在30號加保，加保天數 = 30 - 未加保天數
-                if (daysInMonth > 30 && aDay === 30) {
-                    const uninsuredDays = aDay - 1;
-                    activeDays = 30 - uninsuredDays; 
-                } else {
-                    // 其餘狀況：加保天數 = 實際加保天數
-                    activeDays = daysInMonth - aDay + 1;
-                }
+                        // 非1號加保：加保天數 = 30 - 加保日 + 1（每月一律以30日計，至少1天）
+                activeDays = Math.max(1, 30 - aDay + 1);
             } else if (safeResign && safeResign.substring(0,7) === month) {
                 // 若為當月最後一天離職/退保，天數算滿 30 天（全月計費）
                 if (rDay === daysInMonth) {
@@ -6903,10 +7299,11 @@ let healthCompany = identity === '負責人' ? 0 : Math.round(healthGrade * hiRa
     const waRate = (companyInfo.wageArrearsRate ?? 0.25) / 1000;
     const isExcludedFromWa = ['負責人', '非員工', '眷屬'].includes(identity) || sal.healthRole === '負責人';
     
-    // 改為四捨五入，以便後續在總表中加總後再四捨五入，消除進位誤差
-      const wageArrears = isExcludedFromWa ? 0 : Math.round(laborGrade * waRate * dayRatio);
+      // 墊償基金：每人先保留「未四捨五入」的金額（wageArrearsExact），總表再加總後一次四捨五入
+    const wageArrearsExact = isExcludedFromWa ? 0 : Math.round(laborGrade * waRate * dayRatio * 1e6) / 1e6;
+    const wageArrears = Math.round(wageArrearsExact);
 
-       return { healthSelf, healthCompany, laborSelf, laborCompany, laborPension, laborSelfContrib, wageArrears, pensionGrade, pensionRate };
+      return { healthSelf, healthCompany, laborSelf, laborCompany, laborPension, laborSelfContrib, wageArrears, wageArrearsExact, pensionGrade, pensionRate };
 }
 
 // ── 自動產出當月勞健保費明細（優先繼承上月金額，若上月為破月則重新計算） ──
@@ -6974,9 +7371,10 @@ function _autoGenerateMonthlyFeeDetails(month) {
                 healthCompany:     prevDetail.healthCompany || 0,
                 laborSelf:         prevDetail.laborSelf || 0,
                 laborCompany:      prevDetail.laborCompany || 0,
-                                laborPension:      prevDetail.laborPension || 0,
+                laborPension:      prevDetail.laborPension || 0,
                 laborSelfContrib:  prevDetail.laborSelfContrib || 0,
                 wageArrears:       prevDetail.wageArrears || 0,
+                wageArrearsExact:  prevDetail.wageArrearsExact ?? (computeEmployeeInsuranceFee(id, month)?.wageArrearsExact ?? (prevDetail.wageArrears || 0)),
                 pensionGrade:      prevDetail.pensionGrade || 0,
                 pensionRate:       prevDetail.pensionRate ?? (companyInfo.laborPensionCompanyRate ?? 6),
                 isAutoGenerated:   true,
@@ -7558,6 +7956,17 @@ function deleteInsuranceChange(id) {
     saveAll();
 }
 
+// ── 積欠工資墊償基金提繳費：同一個月份先把每人（投保薪資×費率×日數比例）加總，再四捨五入一次 ──
+// 該月有手動輸入金額時以手動為準；recs 省略時取該月全部費明細；recs 含多個月份時逐月計算再相加
+function getWageArrearsTotal(month, recs) {
+    if (month && wageArrearsManual[month] !== undefined) return wageArrearsManual[month];
+    const list = recs || insuranceFeeDetails.filter(f => f.month === month);
+    const byMonth = {};
+    list.forEach(f => { byMonth[f.month] = (byMonth[f.month] || 0) + (f.wageArrearsExact ?? (f.wageArrears || 0)); });
+    return Object.keys(byMonth).reduce((sum, m) =>
+        sum + (wageArrearsManual[m] !== undefined ? wageArrearsManual[m] : Math.round(+byMonth[m].toFixed(4))), 0);
+}
+
 // ── 渲染費明細總表 ──
 function renderInsuranceFeeDetails() {
     // ── 同步核帳按鈕與產出按鈕狀態 ──
@@ -7640,7 +8049,7 @@ ${lDiffCell}
     }).join('');
     
    const fn=v=>v.toLocaleString();
-    
+      t.wa = getWageArrearsTotal(null, filtered);   // ★ 先加總再四捨五入（不逐筆進位）  
     const waAmt = (fMonth && wageArrearsManual[fMonth] !== undefined) ? wageArrearsManual[fMonth] : t.wa;
     t.rowSum += waAmt; 
 
